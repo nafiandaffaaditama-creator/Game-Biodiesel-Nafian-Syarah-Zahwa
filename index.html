@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef0e8">
+  <title>Biodiesel Lab — The Reaction Project</title>
+  <meta name="description" content="Explore an interactive 3D laboratory and discover the science behind turning waste oil into renewable energy.">
+  <meta name="siteName" property="og:site_name" content="Biodiesel Lab">
+  <meta name="siteDescription" property="og:description" content="Explore an interactive 3D laboratory and discover the science behind turning waste oil into renewable energy.">
+  <meta property="og:title" content="Biodiesel Lab — The Reaction Project">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23ddec9a'/%3E%3Cpath d='M26 16h12M28 16v13L18 46a3 3 0 0 0 3 4h22a3 3 0 0 0 3-4L36 29V16M22 40h20' fill='none' stroke='%231c362b' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:light;--paper:#f0f1e9;--card:#fafbf5;--ink:#182a23;--muted:#52635a;--green:#244336;--line:#d9ded1;--acid:#dcee91;--gold:#efbf68;--dark:#12231e;--mono:'Cascadia Mono','IBM Plex Mono',Consolas,monospace;--body:'Trebuchet MS','Segoe UI',sans-serif;--display:'Franklin Gothic Heavy','Arial Black','Segoe UI',sans-serif}
+    *,*::before,*::after{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:15px var(--body)} [hidden]{display:none!important} button,input,select{font:inherit} button{cursor:pointer} button:disabled{cursor:not-allowed;opacity:.55} button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #769339;outline-offset:4px} button{color:inherit} a{color:inherit} .glyph{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle} .mono,.eyebrow,.tag,.counter{font:700 11px/1.4 var(--mono);letter-spacing:.10em;text-transform:uppercase} .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8cae59;box-shadow:0 0 0 3px #aac18428;flex:none}
+    .topbar{height:74px;border-bottom:1px solid var(--line);background:#f8f9f2;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3.7vw,58px);gap:20px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:41px;height:41px;border-radius:10px;background:#dfeaba;color:#294b37;border:1px solid #d4e2ac}.brand-mark .glyph{width:24px;height:24px}.brand strong{display:block;font-size:16px;letter-spacing:-.03em;font-weight:900}.brand small{display:block;margin-top:2px;color:#53685b;font:700 9px var(--mono);letter-spacing:.12em}.topmeta,.toolbar{display:flex;align-items:center;gap:12px}.topmeta{margin-left:auto;margin-right:12px;color:#42574c;font-size:10px}.divider{width:1px;height:25px;background:var(--line)}.icon-btn{display:inline-grid;place-items:center;width:37px;height:37px;background:transparent;border:1px solid #d7ddce;border-radius:8px;color:#335144}.icon-btn:hover{background:#e7eddb}.icon-btn .glyph{width:16px;height:16px}
+    .layout{max-width:1570px;margin:auto;padding:25px clamp(18px,3.7vw,58px) 16px}.layout-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;gap:12px}.layout-head .eyebrow{display:flex;align-items:center;gap:9px;color:#354c3d}.layout-head .counter{color:#607162;font-size:10px}.slash{color:#8e9b82}.layout-head .glyph{width:15px;height:15px}.grid{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(294px,1fr);gap:17px;align-items:stretch}
+    .theater{min-height:624px;position:relative;isolation:isolate;overflow:hidden;border-radius:15px;border:1px solid #2f4b41;background:radial-gradient(ellipse at 75% 48%,#3a5d4d 0,#243d36 37%,#12251e 76%);color:#f6f8ee}.scene,.scene canvas,.scene-grade,.frame-guides,.menu-ui,.play-ui{position:absolute;inset:0;width:100%;height:100%}.scene canvas{display:block;touch-action:none}.scene-grade,.frame-guides{pointer-events:none}.scene-grade{background:linear-gradient(90deg,#10231ff7 0%,#10231feb 19%,#10231fae 40%,#10231f22 72%,#10231f15),linear-gradient(0deg,#0c1c18cf,transparent 27%,transparent 82%,#0c1c1848);z-index:1}.scene-grade::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#c5f5d807 0 1px,transparent 1px 4px);opacity:.35}.frame-guides{z-index:2;inset:17px;width:auto;height:auto;background:linear-gradient(#abcaaa70,#abcaaa70) left top/13px 1px,linear-gradient(#abcaaa70,#abcaaa70) left top/1px 13px,linear-gradient(#abcaaa70,#abcaaa70) right top/13px 1px,linear-gradient(#abcaaa70,#abcaaa70) right top/1px 13px,linear-gradient(#abcaaa70,#abcaaa70) right bottom/13px 1px,linear-gradient(#abcaaa70,#abcaaa70) right bottom/1px 13px,linear-gradient(#abcaaa70,#abcaaa70) left bottom/13px 1px,linear-gradient(#abcaaa70,#abcaaa70) left bottom/1px 13px;background-repeat:no-repeat}.menu-ui{z-index:3;display:flex;flex-direction:column;align-items:flex-start;padding:32px clamp(24px,3.1vw,49px) 32px;pointer-events:none}.menu-ui button,.menu-ui a{pointer-events:auto}.feed{position:absolute;right:30px;top:35px;display:flex;align-items:center;gap:8px;color:#ebf4df;font-size:9px;text-shadow:0 1px 4px #13251f}.rec{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px #efbf68a0}.facility-tag{display:flex;align-items:center;gap:7px;border:1px solid #c5e5c23d;background:#10261e72;border-radius:4px;padding:6px 9px;color:#cfe7b8;font-size:9px}.facility-tag .dot{width:5px;height:5px;background:#c8e591}.hero-content{margin:auto 0;max-width:100%}.hero-kicker{color:#dcecbc;display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:10px}.hero-kicker::before{content:'';height:1px;width:21px;background:#b8d58a}.wordmark{font:900 clamp(56px,7vw,110px)/.83 var(--display);font-stretch:condensed;letter-spacing:-.075em;margin:0 0 17px;text-shadow:0 4px 34px #15251957}.wordmark span{display:block;color:var(--acid)}.subtitle{font:800 clamp(12px,1.32vw,20px)/1.2 var(--mono);letter-spacing:.17em;margin:0;color:#f6f8ee}.hero-rule{height:1px;width:44px;background:#a3be78;margin:19px 0 13px}.tagline{font-size:clamp(14px,1.23vw,18px);font-weight:700;margin:0 0 6px;color:#eef3e4}.hero-desc{color:#c3d3c5;font-size:13px;line-height:1.55;max-width:320px;margin:0}.primary-actions{display:flex;gap:8px;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 15px;min-height:42px;border-radius:7px;border:1px solid #cbd6c7;background:#fff;color:#213b2f;font-weight:800;font-size:12px;transition:background .18s,transform .18s,border-color .18s;text-decoration:none}.btn:hover:not(:disabled){background:#e9efdd;border-color:#9eb385;transform:translateY(-1px)}.btn:active:not(:disabled){transform:translateY(1px)}.btn .glyph{width:16px;height:16px}.btn.accent{background:var(--acid);border-color:var(--acid);color:#1b3021}.btn.accent:hover:not(:disabled){background:#eff8b7;border-color:#eff8b7}.btn.ghost{background:#142b24b5;border-color:#a3c1ad70;color:#eff6e8}.btn.ghost:hover:not(:disabled){background:#294e40;border-color:#c5e0c4}.btn.launch{padding:12px 15px;min-height:47px}.btn.launch .next-arrow{margin-left:9px}.menu-tools{display:flex;gap:12px 17px;margin-top:15px;flex-wrap:wrap}.text-btn{background:none;border:0;padding:3px 0;color:inherit;display:inline-flex;align-items:center;gap:6px;font:700 10px var(--mono);letter-spacing:.04em}.text-btn:hover{color:#627e2e;text-decoration:underline;text-underline-offset:4px}.menu-ui .text-btn{color:#d7e3d7}.menu-ui .text-btn:hover{color:#eaf5a5}.text-btn .glyph{width:14px;height:14px}.feed-bottom{position:absolute;bottom:27px;right:29px;color:#c6dbd2;text-align:right;text-shadow:0 1px 5px #182a20}.feed-bottom span{display:block;margin-top:4px;color:#eaf2eb;font-size:9px}.hero-index{color:#a4bdad;font-size:9px;display:flex;align-items:center;gap:8px}.hero-index::before{content:'';display:block;width:18px;height:9px;background:repeating-linear-gradient(90deg,#b7cdbb 0 1px,transparent 1px 3px)}.load-note{position:absolute;bottom:51px;right:29px;font-size:10px;color:#e7f1c8;background:#172b24d9;max-width:calc(100% - 58px);padding:5px 8px;border-radius:4px;text-align:right}.load-note.error{color:#ffe6a3;bottom:52px;font-size:12px}
+    .manual{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px 18px 18px;display:flex;flex-direction:column;min-width:0}.manual-head{padding:0 4px}.manual-head .eyebrow{color:#59744e;font-size:10px;display:flex;align-items:center;gap:7px}.manual-head .eyebrow .glyph{width:15px;height:15px}.manual h2{font-size:26px;letter-spacing:-.055em;margin:6px 0 4px;line-height:1.15}.manual p{margin:0;font-size:12px;color:var(--muted);line-height:1.5}.mission-list{display:grid;gap:3px;margin:14px 0 11px;padding:0;list-style:none}.mission-row{border:1px solid transparent;border-radius:8px;border-bottom-color:#e5e8de;display:flex;width:100%;align-items:center;gap:10px;text-align:left;background:none;padding:8px 7px;min-height:51px}.mission-row:hover{background:#eef3e6;border-color:#dce6d4}.mission-row.active{background:#e9efdb;border-color:#d7e2c4}.mission-number{display:grid;place-items:center;width:29px;height:29px;flex:none;border-radius:6px;border:1px solid #dee4d7;background:#f0f2eb;color:#526359;font:700 10px var(--mono);letter-spacing:.03em}.mission-row.active .mission-number{background:#2d4d3d;color:#f3fae8;border-color:#2d4d3d}.mission-row.done .mission-number{background:#dfeabf;color:#2b503a}.mission-text{flex:1;min-width:0}.mission-text strong,.mission-text small{display:block}.mission-text strong{font-size:12px;letter-spacing:-.015em;line-height:1.2}.mission-text small{font-size:10px;color:#576b5e;margin-top:4px;line-height:1.14}.mission-status{color:#66806b}.mission-status .glyph{width:13px;height:13px}.manual-progress{padding:11px 10px 10px;background:#f0f3e8;border:1px solid #e0e6d7;border-radius:8px;margin-top:auto}.manual-progress-top{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#3c5749;font-size:9px;margin-bottom:7px}.bar{height:4px;background:#dce3d3;border-radius:50px;overflow:hidden}.bar span{height:100%;width:0;display:block;background:#7a9f59;transform-origin:left;transition:width .3s}.manual-progress p{margin:6px 0 0;font:700 8px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+    .brief-strip{margin-top:15px;min-height:55px;display:flex;justify-content:space-between;gap:11px;align-items:center;background:#f8f9f2;border:1px solid var(--line);border-radius:10px;padding:8px 15px}.control-list,.control-group{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.control-group{gap:5px;color:#4b6155;font:700 9px var(--mono);text-transform:uppercase;white-space:nowrap}.control-title{color:#3b5747;font-size:9px;display:flex;align-items:center;gap:7px;margin-right:4px}.control-title .glyph{width:15px;height:15px}kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border:1px solid #d6ddce;border-bottom:2px solid #cdd6c3;border-radius:4px;background:#edf0e6;color:#31483b;font:700 9px var(--mono)}.brief-strip .tag{font-size:9px;color:#526b57;display:flex;align-items:center;gap:6px;white-space:nowrap}.brief-strip .glyph{width:14px;height:14px}.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px;color:#62746a;font:700 9px/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase}.footer .text-btn{font-size:9px}
+    .in-game{overflow:hidden;background:#13251f}.in-game .theater{position:fixed;inset:0;z-index:10;width:100%;height:100%;min-height:0;border:0;border-radius:0}.in-game .manual,.in-game .brief-strip,.in-game .layout-head,.in-game .footer,.in-game .topbar{display:none}.in-game .scene-grade{background:radial-gradient(ellipse at center,transparent 55%,#0b211a55),linear-gradient(0deg,#0d241b6e,transparent 25%,transparent 75%,#0d221a80)}.in-game .frame-guides{display:none}.play-ui{z-index:3;pointer-events:none}.play-ui button{pointer-events:auto}.hud-card{position:absolute;top:22px;background:#132a23e8;color:#f6f9ed;border:1px solid #a2c5af55;border-radius:10px;padding:13px 15px;box-shadow:0 7px 25px #0a1b1922}.hud-left{left:22px;width:min(310px,50vw)}.hud-right{right:22px;width:min(207px,38vw)}.hud-card .eyebrow{color:#c9e390;font-size:9px}.hud-card strong{display:block;margin:5px 0;font-size:15px;letter-spacing:-.02em}.hud-card p{color:#d2ddd2;font-size:12px;line-height:1.4;margin:0 0 8px}.hud-card .bar{background:#647e6b70}.hud-card .bar span{background:var(--acid)}.hud-actions{display:flex;gap:10px;margin-top:8px;color:#d6e8d4}.hud-actions .text-btn:hover{color:var(--acid)}.crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 2px #142921)}.crosshair:before,.crosshair:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#f2fae5}.crosshair:before{width:14px;height:1px}.crosshair:after{width:1px;height:14px}.crosshair.hot:before,.crosshair.hot:after{background:var(--acid)}.action-prompt{position:absolute;left:50%;top:calc(50% + 22px);transform:translateX(-50%);border:1px solid #dbeab47a;background:#18352be8;color:white;border-radius:8px;padding:9px 12px;display:flex;align-items:center;gap:8px;white-space:nowrap;pointer-events:auto;font-size:12px}.action-prompt strong{color:var(--acid);font:700 10px var(--mono);letter-spacing:.08em}.play-hints{position:absolute;left:50%;bottom:20px;max-width:92%;width:max-content;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px 13px;align-items:center;justify-content:center;color:#e0ebdf;background:#132c23e8;border:1px solid #bad0ba66;border-radius:8px;padding:9px 12px;font:700 10px var(--mono)}.play-hints kbd{margin-right:3px}.drag-notice{display:block;text-align:center;width:100%;color:#deebaa}.guide{color:var(--acid);font:700 10px var(--mono);letter-spacing:.05em;display:flex;align-items:center;gap:6px}.guide .glyph{width:13px;height:13px}.intro{position:absolute;z-index:4;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:15px;padding:5vw;background:linear-gradient(0deg,#13271deb,transparent 55%);pointer-events:none}.intro button{pointer-events:auto;flex:none}.intro h2{font-size:clamp(28px,5vw,68px);letter-spacing:-.06em;margin:5px 0}.intro p{color:#d8e5d8;margin:0}.intro .eyebrow{color:var(--acid)}.touch-controls{display:none;position:absolute;bottom:80px;left:13px;gap:5px;grid-template-columns:repeat(3,36px)}.touch-controls button{touch-action:none;width:36px;height:34px;border-radius:6px;background:#152e26dc;color:#ecf6e5;border:1px solid #83a294}.touch-controls .forward{grid-column:2}.touch-controls .side{grid-row:2}
+    .modal-shell{position:fixed;inset:0;z-index:30;background:#0d221bc2;display:grid;place-items:center;padding:16px;overflow:auto;backdrop-filter:blur(5px)}.dialog{width:min(640px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#f8faf1;border:1px solid #d5e0cb;border-radius:15px;box-shadow:0 18px 85px #10241680;padding:22px;animation:appear .19s ease-out}.dialog.is-wide{width:min(964px,100%)}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:14px}.dialog-head .eyebrow{color:#56734d;display:block;margin-bottom:5px}.dialog h2{font-size:clamp(22px,4vw,35px);line-height:1.04;letter-spacing:-.055em;margin:0;outline:0}.dialog h3{font-size:17px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}.dialog p{color:#3d5649;line-height:1.55;margin:0 0 11px}.dialog .icon-btn{flex:none}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.dialog .eyebrow+.bar{margin-top:6px}.callout{border-left:3px solid #91aa60;background:#edf2e2;padding:9px 11px;margin:9px 0;line-height:1.45;font-size:13px}.callout.warn{border-color:#c38e42;background:#f6eedb;color:#67441d}.text-links a{display:block;margin:5px 0;text-underline-offset:3px}.dialog .hint{font-size:12px;color:#52685a}.station-grid{display:grid;grid-template-columns:minmax(250px,1fr) minmax(250px,1fr);gap:14px}.viz{position:relative;min-height:280px;background:radial-gradient(ellipse at 50% 48%,#334e40,#142a22 78%);overflow:hidden;border-radius:10px;border:1px solid #446051;isolation:isolate}.viz canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}.viz canvas:active{cursor:grabbing}.viz-label{pointer-events:none;position:absolute;z-index:1;left:9px;bottom:9px;color:#e2eacb;background:#142923d9;border:1px solid #78978280;border-radius:4px;padding:5px 7px;font:700 9px/1.4 var(--mono);letter-spacing:.035em;text-transform:uppercase}.viz-top{left:9px;top:9px;bottom:auto}.choices,.sequence,.match-list,.journal-list{display:grid;gap:6px}.choice{width:100%;text-align:left;justify-content:flex-start;min-height:37px;font-size:13px}.choice.selected{background:#e0ebc5;border-color:#8faf61}.choice.wrong{background:#f5e9d6;border-color:#cba56b}.choice .mono{color:#587149;font-size:9px}.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.option-grid .btn{min-height:34px;padding:7px}.feedback{min-height:18px;margin-top:9px;font-size:12px;font-weight:800;color:#376b37;line-height:1.4}.feedback.bad{color:#965a25}.slider-label{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#335245;font-size:12px;font-weight:800;margin:7px 0}.slider-label output{color:#335c42;text-align:right}.dialog input[type=range]{accent-color:#537c48;width:100%;margin:7px 0 11px}.dialog select{padding:7px;border:1px solid #cbd9c4;border-radius:6px;background:#fff;color:#223d31;min-width:0;width:100%}.match-row{display:grid;grid-template-columns:1fr 1.4fr;gap:7px;align-items:center;font-size:13px}.sequence button{min-height:34px}.seq-num{display:grid;place-items:center;width:22px;height:22px;background:#e6edda;border-radius:4px;color:#486745;font:700 10px var(--mono)}.sequence-actions{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}.ph-swatch{width:13px;height:13px;display:inline-block;border:1px solid #314a3b38;border-radius:3px}.journal-entry{border:1px solid #dce5d4;padding:8px 10px;border-radius:7px;background:#f0f4e9}.journal-entry summary{color:#345343;font-weight:800;font-size:13px;cursor:pointer}.journal-entry p{margin:7px 0 0;font-size:13px}.journal-locked{color:#69786c;font-size:12px}.cert{border:1px solid #84a663;background:#f1f5dc;border-radius:10px;padding:23px;text-align:center}.cert .glyph{height:36px;width:36px;color:#587b45}.cert h3{font-size:25px;margin:8px 0}.exam-count{color:#59734c;margin-bottom:9px}.exam-feedback{background:#edf3e4;border:1px solid #dce8d3;border-radius:8px;padding:9px 10px;margin-top:8px}.exam-feedback p{margin:5px 0 0}.toast{position:fixed;z-index:40;left:50%;top:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 30px);background:#213d31;color:#f4fae8;border:1px solid #84a474;border-radius:8px;box-shadow:0 4px 25px #13282255;padding:9px 14px;font-weight:800;font-size:12px;pointer-events:none}
+    @media(max-width:1050px){.grid{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr)}.theater{min-height:609px}.manual{padding:19px 13px 13px}.wordmark{font-size:clamp(50px,8.4vw,87px)}.brief-strip .tag{display:none}} @media(max-width:740px){.topbar{height:60px}.topmeta .counter,.topmeta .divider,.topmeta .mono,.layout-head .counter{display:none}.topmeta{margin:0 0 0 auto}.layout{padding-top:17px}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.theater{min-height:565px}.wordmark{font-size:clamp(54px,11.6vw,90px)}.menu-ui{padding:26px 25px}.scene-grade{background:linear-gradient(90deg,#10231ff0,#10231f87 62%,#10231f49),linear-gradient(0deg,#0c1c18e3,transparent 27%)}.feed{right:24px;top:29px}.feed-bottom{right:24px;bottom:24px}.mission-list{margin-top:11px}.mission-row{min-height:46px}.brief-strip{justify-content:center}.control-list{justify-content:center}.footer{align-items:flex-start}.station-grid{grid-template-columns:1fr}.viz{min-height:188px}.hud-card{top:8px;padding:9px}.hud-left{left:8px}.hud-right{right:8px}.hud-card strong{font-size:12px}.hud-card p{font-size:10px}.play-hints{bottom:8px}.intro{flex-wrap:wrap}} @media(pointer:coarse){.touch-controls{display:grid}.play-hints .desktop-hint{display:none}} @media(max-width:370px){.hero-index,.feed-bottom{display:none}.primary-actions .btn{padding:8px 10px}.wordmark{font-size:48px}.brand small{display:none}.toolbar{gap:5px}.menu-tools{gap:9px}.dialog{padding:14px}} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}} @media print{body.is-printing *{visibility:hidden}body.is-printing .cert,body.is-printing .cert *{visibility:visible}body.is-printing .cert{position:fixed;inset:15mm;width:auto;height:max-content;break-inside:avoid;box-shadow:none}body.is-printing .modal-shell,body.is-printing .dialog{overflow:visible;background:none;box-shadow:none}}
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-5.4 9a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9V3M7 15h10m-7 3h.01m4-5h.01"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6m2-3v5l3 2"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6a9 9 0 0 0-8-2v14a10 10 0 0 1 8 2 10 10 0 0 1 8-2V4a9 9 0 0 0-8 2Zm0 0v14"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6m6 4v6"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5m0-8h.01"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 10h4l5-4v12l-5-4H3Zm12-1a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 10h4l5-4v12l-5-4H3Zm12-1 5 6m0-6-5 6"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5m-5 11h5v-5m-11 5H4v-5"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01m3.3 0h.01m3.3 0h.01m3.3 0h.01M8 14h8"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3m-3 4v2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-9"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3Zm-3 9 2 2 4-4"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><path d="m12 3 7 17-7-4-7 4 7-17Z"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8 12-2 8 6-3 6 3-2-8m-5-3 1 1 2-2"/></symbol>
+    </defs>
+  </svg>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark"><svg class="glyph"><use href="#i-flask"/></svg></div><div><strong>Biodiesel Lab</strong><small>RENEWABLE ENERGY RESEARCH</small></div></div>
+    <div class="topmeta"><span class="dot"></span><span class="mono">Lab online</span><span class="divider"></span><span class="counter">BL / 01</span></div>
+    <div class="toolbar"><button id="sound-toggle" class="icon-btn" type="button" aria-label="Aktifkan audio" title="Audio"><svg class="glyph"><use href="#i-mute"/></svg></button><button class="icon-btn" type="button" data-action="fullscreen" aria-label="Layar penuh" title="Layar penuh"><svg class="glyph"><use href="#i-expand"/></svg></button></div>
+  </header>
+  <main class="layout">
+    <div class="layout-head"><div class="eyebrow"><svg class="glyph"><use href="#i-grid"/></svg> Research terminal <span class="slash">/</span> Simulation</div><div class="counter">Field program <span class="slash">/</span> BL–07</div></div>
+    <div class="grid">
+      <section class="theater" id="theater" aria-label="Laboratorium 3D">
+        <div class="scene" id="scene"></div><div class="scene-grade"></div><div class="frame-guides"></div>
+        <div class="menu-ui" id="menu-ui">
+          <div class="facility-tag tag"><span class="dot"></span> Interactive 3D simulation</div>
+          <div class="mono feed"><span class="rec"></span> Live feed · CAM 01</div>
+          <div class="hero-content">
+            <div class="eyebrow hero-kicker">Renewable fuels division</div>
+            <h1 class="wordmark">BIODIESEL<span>LAB</span></h1>
+            <p class="subtitle">The Reaction Project</p><div class="hero-rule"></div>
+            <p class="tagline">From Waste Oil to Renewable Energy.</p>
+            <p class="hero-desc">Jelajahi laboratorium, pecahkan tantangan ilmiah, dan ubah minyak jelantah menjadi energi terbarukan secara virtual.</p>
+            <div class="primary-actions"><button class="btn accent launch" type="button" data-action="new"><svg class="glyph"><use href="#i-play"/></svg> NEW GAME <svg class="glyph next-arrow"><use href="#i-arrow"/></svg></button><button class="btn ghost launch" type="button" data-action="continue"><svg class="glyph"><use href="#i-history"/></svg> CONTINUE</button></div>
+            <div class="menu-tools"><button class="text-btn" type="button" data-action="help"><svg class="glyph"><use href="#i-book"/></svg> HOW TO PLAY</button><button class="text-btn" type="button" data-action="settings"><svg class="glyph"><use href="#i-settings"/></svg> SETTINGS</button><button class="text-btn" type="button" data-action="credits"><svg class="glyph"><use href="#i-info"/></svg> CREDITS</button></div>
+          </div>
+          <div class="mono hero-index">Facility 01 / North Wing</div>
+          <div class="mono feed-bottom">Reactor bay <span>RX–01 / OBSERVATION</span></div>
+          <div class="load-note" id="load-note" role="status">Menghubungkan tampilan 3D…</div>
+        </div>
+        <div class="play-ui" id="play-ui" hidden>
+          <aside class="hud-card hud-left"><div class="eyebrow" id="hud-id"></div><strong id="hud-title"></strong><p id="hud-objective"></p><div class="guide" id="hud-guide"></div></aside>
+          <aside class="hud-card hud-right"><div class="eyebrow">Research progress</div><strong id="hud-rank"></strong><p id="hud-points"></p><div class="bar"><span id="hud-bar"></span></div><div class="hud-actions"><button class="text-btn" type="button" data-action="journal">J · JURNAL</button><button class="text-btn" type="button" data-action="pause">Ⅱ PAUSE</button></div></aside>
+          <div class="crosshair" id="crosshair" aria-hidden="true"></div><button class="action-prompt" id="action-prompt" type="button" data-action="interact" hidden></button>
+          <div class="touch-controls" aria-label="Kontrol gerakan"><button class="forward" data-key="KeyW" aria-label="Maju">↑</button><button class="side" data-key="KeyA" aria-label="Kiri">←</button><button class="side" data-key="KeyS" aria-label="Mundur">↓</button><button class="side" data-key="KeyD" aria-label="Kanan">→</button></div>
+          <div class="play-hints"><span><kbd>WASD</kbd> Jalan</span><span class="desktop-hint"><kbd>SHIFT</kbd> Lari</span><span class="desktop-hint"><kbd>SPACE</kbd> Lompat</span><span><kbd>E</kbd> Interaksi</span><span class="desktop-hint"><kbd>ESC</kbd> Jeda</span><span class="drag-notice" id="drag-notice" hidden>Seret layar atau gunakan tombol panah untuk melihat.</span></div>
+        </div>
+        <div class="intro" id="intro" hidden><div><div class="eyebrow">Research briefing / 01</div><h2>Selamat datang di lab.</h2><p>Telusuri perjalanan dari minyak jelantah hingga biodiesel.</p></div><button class="btn accent" type="button" data-action="skip">SKIP INTRO <svg class="glyph"><use href="#i-next"/></svg></button></div>
+      </section>
+      <aside class="manual" aria-labelledby="manual-title"><div class="manual-head"><div class="eyebrow"><svg class="glyph"><use href="#i-book"/></svg> The Field Manual</div><h2 id="manual-title">Mission Briefing</h2><p>Tujuh misi dari minyak jelantah hingga biodiesel.</p></div><ol class="mission-list" id="mission-list"></ol><div class="manual-progress"><div class="manual-progress-top mono"><span>Research progress</span><span id="menu-progress">0 / 7</span></div><div class="bar"><span id="menu-bar"></span></div><p id="menu-rank">Junior Researcher</p></div></aside>
+    </div>
+    <div class="brief-strip"><div class="control-list"><span class="mono control-title"><svg class="glyph"><use href="#i-keyboard"/></svg> Quick controls</span><span class="control-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Gerak</span><span class="control-group"><kbd>MOUSE</kbd> Lihat</span><span class="control-group"><kbd>E</kbd> Interaksi</span><span class="control-group"><kbd>J</kbd> Jurnal</span><span class="control-group"><kbd>ESC</kbd> Jeda</span></div><span class="tag"><svg class="glyph"><use href="#i-shield"/></svg> Virtual lab · Not a chemical procedure</span></div>
+    <footer class="footer"><span>BIODIESEL LAB / THE REACTION PROJECT</span><button class="text-btn" type="button" data-action="journal"><svg class="glyph"><use href="#i-book"/></svg> KNOWLEDGE JOURNAL</button></footer>
+  </main>
+  <div class="modal-shell" id="modal" hidden><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module">
+    const $ = id => document.getElementById(id);
+    const icon = id => `<svg class="glyph" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+    const pad = number => String(number).padStart(2, '0');
+    const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+    const safeText = text => String(text).replace(/[&<>"']/g, symbol => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[symbol]));
+    const safety = 'Simulasi konseptual, bukan prosedur eksperimen. Metanol bersifat toksik dan mudah terbakar. KOH bersifat korosif dan dapat menyebabkan cedera kulit dan mata.';
+    const missions = [
+      {title:'The Research Facility', short:'Orientasi alat laboratorium', objective:'Kenali reaktor, kondensor, corong pisah, dan peralatan pendukung.', stations:['reactor','condenser','separator','support'], badge:'Facility Surveyor', entries:['Biodiesel','Laboratory equipment']},
+      {title:'The Chemistry Behind Biodiesel', short:'Esterifikasi & transesterifikasi', objective:'Periksa model molekul di kedua workstation kimia.', stations:['ester','trans'], badge:'Molecular Explorer', entries:['Esterification','Transesterification','Methanol','KOH']},
+      {title:'The Two-Stage Reaction Project', short:'Simulasi reaksi 80 / 20', objective:'Kunjungi reaktor dan jalankan model dua tahap.', stations:['reactor'], badge:'Reaction Architect', entries:['Two-stage process']},
+      {title:'Glycerol Separation', short:'Identifikasi fase cairan', objective:'Amati corong pisah dan kenali kedua lapisan.', stations:['separator'], badge:'Phase Analyst', entries:['Glycerol']},
+      {title:'The Washing Station', short:'Pencucian & interpretasi pH', objective:'Amati fase pencucian dan temukan indikator netral.', stations:['wash'], badge:'pH Interpreter', entries:['Washing']},
+      {title:'Vacuum Drying', short:'Penghilangan sisa air', objective:'Jalankan visualisasi ruang vakum dan periksa sampel.', stations:['dry'], badge:'Vacuum Observer', entries:['Vacuum drying']},
+      {title:'The Final Biodiesel', short:'Laporan & ujian akhir', objective:'Tinjau sampel emas dan susun urutan proses.', stations:['final'], badge:'Project Reporter', entries:[]}
+    ];
+    const stations = {
+      reactor:{name:'Reaktor', code:'RX–01', spot:[4.55,-4.65], box:[3.45,2.9,4.2], note:'Bejana tempat reaksi divisualisasikan; indikator menampilkan perkembangan model.', clue:'Bejana baja besar ini memiliki pengaduk dan panel proses. Apa namanya?'},
+      condenser:{name:'Kondensor', code:'CD–02', spot:[8.05,-4.65], box:[2.25,1.55,3.15], note:'Permukaan yang lebih dingin membantu uap mengembun menjadi cairan.', clue:'Jaket transparan mengelilingi jalur uap. Alat apa yang membantu uap mengembun?'},
+      separator:{name:'Corong pisah', code:'SP–03', spot:[8.18,.03], box:[2.35,1.58,3.4], note:'Fase cair yang tidak saling larut dapat membentuk lapisan berbeda di dalam corong.', clue:'Bejana kaca meruncing ke katup bawah. Alat apa yang membantu memisahkan dua fase cair?'},
+      support:{name:'Neraca digital', code:'EQ–04', spot:[-7.3,-.7], box:[2.75,1.65,2.3], note:'Neraca adalah alat pendukung untuk mengamati massa, bukan volume atau keasaman.', clue:'Baki datar terhubung ke layar angka. Apa nama alat pendukung ini?'},
+      ester:{name:'Esterifikasi', code:'CH–05', spot:[-6.95,-5.7], box:[2.95,1.64,3.15], note:'Model kimia menunjukkan perubahan asam lemak bebas menjadi ester.'},
+      trans:{name:'Transesterifikasi', code:'CH–06', spot:[-2.8,-5.7], box:[3.2,1.64,3.15], note:'Model molekul memperlihatkan trigliserida dan metanol, serta produk FAME dan gliserol.'},
+      wash:{name:'Stasiun pencucian', code:'WS–07', spot:[-7.45,4.1], box:[3.05,1.66,3.2], note:'Model memperlihatkan lapisan biodiesel, air pencuci, dan pembacaan pH fase air.'},
+      dry:{name:'Pengering vakum', code:'VD–08', spot:[7.85,5.5], box:[2.65,1.85,3.05], note:'Chamber memperlihatkan penghilangan air tersisa melalui penguapan pada tekanan lebih rendah.'},
+      final:{name:'Sampel biodiesel', code:'BD–09', spot:[-2.75,5.8], box:[2.75,1.8,3.0], note:'Sampel virtual berwarna kuning keemasan. Tampilan jernih saja tidak membuktikan mutu bahan bakar.'}
+    };
+    const journal = {
+      Biodiesel:'Biodiesel adalah bahan bakar dari ester asam lemak. FAME (fatty acid methyl esters) merupakan produk metil ester yang dimodelkan dari minyak jelantah di laboratorium virtual ini.',
+      Esterification:'Esterifikasi mengubah asam lemak bebas menjadi ester. Mengurangi asam lemak bebas membantu menekan pembentukan sabun pada reaksi berbasis katalis basa.',
+      Transesterification:'Trigliserida + metanol ⇌ FAME + gliserol. Ini persamaan konseptual, bukan persamaan dengan koefisien atau petunjuk pencampuran. Reaksi dapat berlangsung bolak-balik.',
+      Methanol:'Metanol adalah reaktan yang menyumbangkan gugus metil pada FAME. Metanol toksik dan mudah terbakar.',
+      KOH:'KOH (kalium hidroksida) berperan sebagai katalis basa pada model transesterifikasi. KOH korosif dan dapat menyebabkan cedera kulit dan mata.',
+      'Two-stage process':'Dalam model, 80/20 membagi alokasi simbolis antara tahap pertama dan kedua, bukan dosis atau target konversi. Fase kaya gliserol dikeluarkan sebelum tahap kedua untuk membantu melanjutkan reaksi menuju produk. Pada sistem nyata laju reaksi dan pembagian zat antar fase juga memengaruhi hasil.',
+      Glycerol:'Setelah pemisahan, biodiesel berada di atas dan fase kaya gliserol yang lebih rapat berada di bawah. Warna di game membantu membedakan fase; bukan uji mutu atau identifikasi nyata.',
+      Washing:'Air pencuci membawa pengotor yang larut di air. Pada tantangan ini pH 7 menandai pembacaan netral fase air pencuci; bukan pengukuran pH biodiesel atau bukti kemurnian.',
+      'Vacuum drying':'Tekanan lebih rendah membantu air tersisa menguap. Pengeringan dapat membuat sampel lebih jernih, tetapi kejernihan saja tidak membuktikan kadar air atau mutu bahan bakar.',
+      'Laboratory equipment':'Reaktor memfasilitasi reaksi. Kondensor membantu uap menjadi cairan. Corong pisah memisahkan fase cair yang berbeda kerapatan. Neraca digital mengamati massa.'
+    };
+    const fresh = () => ({mission:0, completed:[], tasks:{}, entries:[], points:0, exam:{records:[]}, position:null});
+    const motionDefault = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const optionsDefault = {sound:false, volume:38, sensitivity:45, quality:'balanced', motion:motionDefault};
+    const saveKey = 'biodiesel-lab-checkpoint-v1';
+    const prefKey = 'biodiesel-lab-settings-v1';
+    let storageOK = true;
+    function readStore(key){try{return JSON.parse(localStorage.getItem(key));}catch{storageOK=false;return null;}}
+    function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{storageOK=false;}}
+    let saved = readStore(saveKey);
+    if(!saved || !Array.isArray(saved.completed) || !saved.tasks || !Array.isArray(saved.entries) || !saved.exam || !Array.isArray(saved.exam.records) || !Number.isInteger(saved.mission) || saved.mission<0 || saved.mission>7) saved=null;
+    let progress = saved || fresh();
+    let settings = {...optionsDefault,...(readStore(prefKey)||{})};
+    let screen='menu', panelName='', panelData=null, focusBack=null, introStart=0, lastToast=0, ready=false, bootIssue='';
+    let AudioEngine=null, hum=null;
+    function soundInit(){
+      if(!settings.sound) return;
+      try{
+        if(!AudioEngine){
+          const AudioClass=window.AudioContext||window.webkitAudioContext;
+          if(!AudioClass)return;
+          AudioEngine=new AudioClass();
+          const tone=AudioEngine.createOscillator();hum=AudioEngine.createGain();tone.type='sine';tone.frequency.value=56;hum.gain.value=0;tone.connect(hum);hum.connect(AudioEngine.destination);tone.start();
+        }
+        AudioEngine.resume().catch(()=>{});audioLevel();
+      }catch{}
+    }
+    function audioLevel(){if(hum)hum.gain.setTargetAtTime(settings.sound?(screen==='play'?0.04:0.018)*settings.volume/100:0,AudioEngine.currentTime,.15);}
+    function beep(kind='tap'){
+      if(!settings.sound)return;soundInit();if(!AudioEngine)return;
+      const time=AudioEngine.currentTime;
+      for(const [index,frequency] of (kind==='success'?[392,523,659]:kind==='wrong'?[180,147]:[490]).entries()){
+        const note=AudioEngine.createOscillator(), gain=AudioEngine.createGain(), start=time+index*.077;
+        note.type='sine';note.frequency.value=frequency;gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.001+.08*settings.volume/100,start+.015);gain.gain.exponentialRampToValueAtTime(.0001,start+.145);note.connect(gain);gain.connect(AudioEngine.destination);note.start(start);note.stop(start+.16);
+      }
+    }
+    function save(checkpoint=false){
+      if(checkpoint && world && (screen==='play'||screen==='panel')) progress.position=[player.x,player.z,player.yaw,player.pitch];
+      saved=progress;writeStore(saveKey,progress);
+    }
+    function status(message){const node=$('toast');node.textContent=message;node.hidden=false;clearTimeout(lastToast);lastToast=setTimeout(()=>{node.hidden=true;},3500);}
+    function rank(value=progress){return value.exam.records.length===exam.length?'Biodiesel Researcher':value.mission>=4?'Reaction Specialist':value.mission>=2?'Chemistry Assistant':'Junior Researcher';}
+    function task(key,value){const tasks=progress.tasks[progress.mission]||(progress.tasks[progress.mission]={});if(arguments.length===2){tasks[key]=value;save();updateHUD();}return tasks[key];}
+    function unlock(entries){entries.forEach(entry=>{if(!progress.entries.includes(entry))progress.entries.push(entry);});}
+    function finishStation(id, entries=[]){
+      const mission=missions[progress.mission];if(!mission||!mission.stations.includes(id)||task(`done-${id}`))return;
+      task(`done-${id}`,true);unlock(entries);progress.points+=20;
+      if(mission.stations.every(key=>task(`done-${key}`))){progress.completed.push(progress.mission);progress.mission++;progress.points+=60;unlock(mission.entries);status(`Misi selesai · Badge: ${mission.badge}`);}else status('Temuan dicatat di jurnal · +20 RP');
+      save(true);updateHUD();beep('success');
+    }
+    function renderManual(){
+      $('mission-list').innerHTML=missions.map((mission,index)=>{
+        const done=progress.completed.includes(index), active=progress.mission===index, state=done?'check':active?'next':'lock';
+        return `<li><button class="mission-row${active?' active':''}${done?' done':''}" data-action="brief" data-index="${index}" ${active?'aria-current="step"':''} type="button"><span class="mission-number">${pad(index+1)}</span><span class="mission-text"><strong>${mission.title}</strong><small>${mission.short}</small></span><span class="mission-status" aria-label="${done?'Selesai':active?'Misi aktif':'Terkunci'}">${icon(state)}</span></button></li>`;
+      }).join('');
+      $('menu-progress').textContent=`${progress.completed.length} / 7 complete`;
+      $('menu-bar').style.width=`${progress.completed.length/7*100}%`;
+      $('menu-rank').textContent=rank();
+    }
+    function updateHUD(){
+      renderManual();
+      const mission=missions[progress.mission], complete=progress.exam.records.length===exam.length;
+      $('hud-id').textContent=mission?`Mission ${pad(progress.mission+1)} / 07`:'Final examination';
+      $('hud-title').textContent=mission?.title||'The Biodiesel Master Exam';
+      $('hud-objective').textContent=mission?.objective||(complete?'Kunjungi sampel biodiesel untuk melihat hasil dan sertifikat.':'Kembali ke sampel biodiesel untuk membuka ujian akhir.');
+      $('hud-rank').textContent=rank();$('hud-points').textContent=`${progress.points} RP · ${progress.completed.length} BADGES · ${progress.entries.length}/10 JURNAL`;
+      $('hud-bar').style.width=`${progress.completed.length/7*100}%`;
+    }
+    let T,world,preview,materials,geometry,beacon,nearby=null,pointerPossible=true,lastGuide='',footAt=0;
+    const player={x:.7,z:5.8,y:0,yaw:.08,pitch:0,vy:0,vx:0,vz:0};
+    const keys=new Set(), monitorSignals=[];
+    let lookDrag=null;
+    const shape={};
+    function mat(color,metalness=0,roughness=.7,extras={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extras});}
+    function mesh(group,form,material,x=0,y=0,z=0){const object=new T.Mesh(form,material);object.position.set(x,y,z);group.add(object);return object;}
+    function box(group,material,x,y,z,w,h,d,shadow=false){const object=mesh(group,geometry.cube,material,x,y,z);object.scale.set(w,h,d);if(shadow){object.castShadow=true;object.receiveShadow=true;}return object;}
+    function cylinder(group,material,x,y,z,radius,height,shadow=false){const object=mesh(group,geometry.cylinder,material,x,y,z);object.scale.set(radius,height,radius);object.castShadow=shadow;object.receiveShadow=shadow;return object;}
+    function sphere(group,material,x,y,z,rx,ry=rx,rz=rx){const object=mesh(group,geometry.sphere,material,x,y,z);object.scale.set(rx,ry,rz);return object;}
+    function ring(group,material,x,y,z,radius,thickness=.06){const key=`${radius}-${thickness}`;shape[key]||=new T.TorusGeometry(radius,thickness,8,32);const object=mesh(group,shape[key],material,x,y,z);object.rotation.x=Math.PI/2;return object;}
+    function pipe(group,material,points,radius=.09){const curve=new T.CatmullRomCurve3(points.map(point=>new T.Vector3(...point)),false,'centripetal');const piece=mesh(group,new T.TubeGeometry(curve,Math.max(12,points.length*5),radius,8,false),material);return piece;}
+    function rod(group,material,start,end,radius=.035){const from=new T.Vector3(...start),to=new T.Vector3(...end),mid=from.clone().lerp(to,.5);const object=cylinder(group,material,mid.x,mid.y,mid.z,radius,from.distanceTo(to));object.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),to.sub(from).normalize());return object;}
+    function bright(color, power=.45){return mat(color,.1,.42,{emissive:color,emissiveIntensity:power});}
+    function paintedCanvas(width,height,draw){const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;draw(canvas.getContext('2d'),width,height);const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex;}
+    function label(group,title,sub,x,y,z,width=1.75,height=.54,mode='neutral'){
+      const tex=paintedCanvas(512,148,(ctx, cw,ch)=>{
+        ctx.fillStyle=mode==='light'?'#d9e4cc':'#162b25';ctx.fillRect(0,0,cw,ch);ctx.fillStyle=mode==='light'?'#476b4a':'#c2dc94';ctx.fillRect(0,0,9,ch);ctx.strokeStyle=mode==='light'?'#6d9273':'#749e81';ctx.strokeRect(9.5,.5,cw-10,ch-1);ctx.fillStyle=mode==='light'?'#254438':'#eff5dd';ctx.font='bold 45px monospace';ctx.fillText(title,27,65,462);ctx.font='bold 24px monospace';ctx.fillStyle=mode==='light'?'#52705b':'#a3c9ad';ctx.fillText(sub,27,108,462);
+      });
+      const board=mesh(group,geometry.planar,new T.MeshBasicMaterial({map:tex,toneMapped:false}),x,y,z);board.scale.set(width,height,1);return board;
+    }
+    function labMonitor(group,x,y,z,serial,rotation=0,scale=1){
+      const device=new T.Group();device.position.set(x,y,z);device.rotation.y=rotation;device.scale.setScalar(scale);group.add(device);
+      box(device,materials.frame,0,.48,0,1.08,.73,.13,true);box(device,materials.rubber,0,.069,-.038,.53,.13,.42);box(device,materials.frame,0,.22,-.045,.145,.38,.13);
+      const texture=paintedCanvas(512,328,(ctx,w,h)=>{
+        ctx.fillStyle='#102c27';ctx.fillRect(0,0,w,h);ctx.fillStyle='#2f5548';ctx.fillRect(0,0,w,56);ctx.fillStyle='#e0edbd';ctx.font='bold 25px monospace';ctx.fillText(`${serial} / TELEMETRY`,22,36);ctx.font='16px monospace';ctx.fillStyle='#95c3ad';ctx.fillText('SIGNAL ACTIVE    SIMULATION',25,89);ctx.strokeStyle='#628e7550';ctx.lineWidth=1;
+        for(let index=0;index<7;index++){ctx.beginPath();ctx.moveTo(28,112+index*25);ctx.lineTo(480,112+index*25);ctx.stroke();}
+        for(let index=0;index<15;index++){ctx.beginPath();ctx.moveTo(28+index*32,110);ctx.lineTo(28+index*32,263);ctx.stroke();}
+        ctx.strokeStyle='#d7e98b';ctx.lineWidth=4;ctx.beginPath();for(let index=0;index<100;index++){const wave=195+Math.sin(index*.20)*22+Math.cos(index*.48)*12-Math.sin(index*.065)*25; if(index)ctx.lineTo(28+index*4.55,wave);else ctx.moveTo(28,wave);}ctx.stroke();ctx.fillStyle='#e3bb6b';ctx.fillRect(28,285,144,11);ctx.fillStyle='#7cb4a0';ctx.fillRect(185,285,74,11);
+      });
+      const display=mesh(device,geometry.planar,new T.MeshBasicMaterial({map:texture,toneMapped:false}),0,.49,.068);display.scale.set(.98,.64,1);
+      const led=sphere(device,materials.led,.46,.135,.082,.023);
+      const sweep=box(device,materials.led,0,.453,.071,.009,.28,.004);monitorSignals.push({sweep,led});
+      return {device,led};
+    }
+    function bench(group,width,depth=1.48){
+      box(group,materials.frame,0,.94,0,width,.14,depth,true);box(group,materials.ceramic,0,1.035,0,width+.05,.045,depth+.05,true);
+      for(const side of [-1,1]) for(const front of [-1,1])box(group,materials.frame,side*(width*.5-.16),.45,front*(depth*.5-.13),.11,.88,.11,true);
+      box(group,materials.wallShadow,0,.39,-depth*.30,width-.22,.07,.28,true);
+      for(const side of [-1,1]){box(group,materials.cabinet,side*(width*.5-.40),.58,.03,.48,.55,depth-.21,true);box(group,materials.metal,side*(width*.5-.40),.72,depth*.5-.057,.26,.036,.06);}
+    }
+    function bottle(group,x,y,z,scale=1,color=materials.amber){
+      const jar=new T.Group();group.add(jar);jar.position.set(x,y,z);jar.scale.setScalar(scale);
+      cylinder(jar,materials.glass,0,.39,0,.235,.75);sphere(jar,materials.glass,0,.755,0,.227,.113,.227);cylinder(jar,materials.glass,0,.873,0,.115,.19);cylinder(jar,materials.frame,0,.99,0,.13,.105);
+      const fluid=cylinder(jar,color,0,.29,0,.213,.51); cylinder(jar,materials.metal,0,.067,0,.239,.039);
+      const sticker=mesh(jar,geometry.planar,materials.sticker,0,.52,.225);sticker.scale.set(.26,.15,1);
+      return {jar,fluid};
+    }
+    function reactorModel(group){
+      const vessel=new T.Group();group.add(vessel);
+      for(const dx of [-.83,.83]) for(const dz of [-.62,.62]){box(vessel,materials.frame,dx,.51,dz,.13,1.02,.13,true);box(vessel,materials.metal,dx,.05,dz,.33,.08,.30,true);}
+      cylinder(vessel,materials.metal,0,2.03,0,1.04,2.41,true);sphere(vessel,materials.metal,0,3.23,0,1.04,.32,1.04);sphere(vessel,materials.metal,0,.82,0,1.04,.34,1.04);
+      for(const height of [1.02,1.38,2.9,3.16])ring(vessel,materials.polished,0,height,0,1.045,.042);
+      for(let index=0;index<16;index++){const angle=index*Math.PI/8;sphere(vessel,materials.frame,Math.cos(angle)*1.062,3.17,Math.sin(angle)*1.062,.038);}
+      cylinder(vessel,materials.frame,0,3.53,0,.33,.23,true);cylinder(vessel,materials.cabinet,0,3.82,0,.28,.40,true);cylinder(vessel,materials.polished,0,4.04,0,.29,.072,true);
+      for(let index=0;index<12;index++){const angle=index*Math.PI/6;box(vessel,materials.darkMetal,Math.cos(angle)*.276,3.82,Math.sin(angle)*.276,.038,.31,.038);}
+      const port=cylinder(vessel,materials.frame,.11,2.13,.988,.54,.14,true);port.rotation.x=Math.PI/2;
+      const light=cylinder(vessel,materials.amberBright,.11,2.13,1.078,.412,.026);light.rotation.x=Math.PI/2;
+      const window=cylinder(vessel,materials.glass,.11,2.13,1.098,.417,.025);window.rotation.x=Math.PI/2;
+      const cover=ring(vessel,materials.polished,.11,2.13,1.1,.467,.05);cover.rotation.x=0;
+      const halo=new T.Sprite(new T.SpriteMaterial({map:materials.halo,color:0xffae52,opacity:.26,transparent:true,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));halo.position.set(.11,2.13,1.14);halo.scale.set(1.69,1.69,1);vessel.add(halo);
+      for(let index=0;index<8;index++){const theta=index*Math.PI/4;sphere(vessel,materials.metal,.11+Math.cos(theta)*.529,2.13+Math.sin(theta)*.529,1.058,.035);}
+      const bubbles=[];for(let index=0;index<9;index++){const bubble=sphere(vessel,materials.amberGlow,.11,2.13,1.105,.024+(index%3)*.01);bubbles.push(bubble);}
+      label(vessel,'RX–01','STAINLESS REACTOR',0,1.28,1.041,.81,.25);
+      pipe(vessel,materials.polished,[[-.54,3.29,0],[-.54,3.88,0],[-.78,4.15,0],[-1.30,4.15,0],[-1.53,3.92,0],[-1.53,1.74,0],[-1.41,1.52,.12],[-1.00,1.52,.12]],.109);
+      pipe(vessel,materials.copper,[[.62,3.28,.2],[.62,3.67,.2],[.92,3.88,.2],[1.28,3.88,.2],[1.53,3.61,.2],[1.53,1.20,.2],[1.33,.98,.2],[.8,.98,.2]],.084);
+      const gauge=cylinder(vessel,materials.cream,1.28,2.89,.29,.18,.11);gauge.rotation.x=Math.PI/2;const gaugeBezel=ring(vessel,materials.darkMetal,1.28,2.89,.351,.169,.026);gaugeBezel.rotation.x=0;rod(vessel,materials.rubber,[1.28,2.89,.365],[1.36,2.96,.365],.012);
+      return {vessel,halo,bubbles};
+    }
+    function condenserModel(group){
+      box(group,materials.frame,0,.074,0,1.35,.14,.62,true);
+      for(const side of [-1,1]){cylinder(group,materials.polished,side*.63,1.05,-.17,.04,1.92);box(group,materials.frame,side*.63,1.5+side*.31,-.06,.18,.088,.32);}
+      const tube=new T.Group();group.add(tube);tube.position.set(0,1.5,.08);tube.rotation.z=-1.02;
+      cylinder(tube,materials.glass,0,0,0,.177,1.81);cylinder(tube,materials.water,0,0,0,.117,1.62);cylinder(tube,materials.polished,0,0,0,.04,2.28);
+      for(const side of [-1,1]){ring(tube,materials.polished,0,side*.86,0,.168,.038);pipe(tube,materials.glass,[[.11,side*.57,0],[.34,side*.7,.01],[.43,side*.79,.01]],.059);}
+      const droplets=[];for(let index=0;index<6;index++)droplets.push(sphere(tube,materials.led,.055,0,.06,.028));
+      return {droplets};
+    }
+    function liquidShape(profile){return new T.LatheGeometry(profile.map(([height,radius])=>new T.Vector2(radius,height)),32);}
+    function separatorModel(group){
+      box(group,materials.frame,0,.07,0,1.42,.14,.66,true);cylinder(group,materials.polished,-.57,1.2,-.14,.046,2.3);
+      const profile=[[.61,.055],[.89,.079],[1.04,.15],[1.2,.278],[1.39,.405],[1.61,.455],[1.79,.427],[1.96,.325],[2.08,.165],[2.22,.094],[2.39,.094]];
+      const glass=mesh(group,liquidShape(profile),materials.glass,.15,0,.07);glass.renderOrder=8;
+      const lower=mesh(group,liquidShape([[.9,0],[.9,.07],[1.04,.138],[1.2,.267],[1.365,.381],[1.365,0]]),materials.glycerol,.15,0,.07);
+      const upper=mesh(group,liquidShape([[1.365,0],[1.365,.381],[1.42,.407],[1.61,.435],[1.72,.424],[1.72,0]]),materials.amber,.15,0,.07);
+      ring(group,materials.polished,.15,1.77,.07,.44,.034);rod(group,materials.polished,[-.56,1.77,-.12],[-.24,1.77,.07],.045);
+      cylinder(group,materials.darkMetal,.15,2.38,.07,.117,.087);cylinder(group,materials.metal,.15,.88,.07,.085,.14);box(group,materials.copper,.27,.88,.085,.31,.061,.12);
+      const catchVessel=bottle(group,.15,.15,.07,.45,materials.glycerol);catchVessel.jar.children[3].visible=false;
+      const stream=cylinder(group,materials.glycerol,.15,.60,.07,.025,.32);stream.visible=false;catchVessel.fluid.visible=false;
+      return {lower,upper,catchFluid:catchVessel.fluid,stream};
+    }
+    function washModel(group){
+      box(group,materials.frame,0,.08,0,1.7,.1,1.16,true);
+      const water=cylinder(group,materials.water,0,.51,0,.52,.57);const oil=cylinder(group,materials.amber,0,.97,0,.52,.35);const glass=cylinder(group,materials.glass,0,.86,0,.553,1.37);glass.renderOrder=8;
+      for(const height of [.19,1.53])ring(group,materials.polished,0,height,0,.55,.045);
+      pipe(group,materials.polished,[[-.85,.13,0],[-.85,1.65,0],[-.68,1.83,0],[-.17,1.83,0],[0,1.68,0]],.07);
+      const drips=[];for(let index=0;index<12;index++)drips.push(sphere(group,materials.led,0,0,0,.024));
+      return {water,oil,drips};
+    }
+    function dryerModel(group){
+      box(group,materials.frame,0,.12,0,1.95,.22,1.35,true);box(group,materials.darkMetal,0,1.77,-.03,1.70,.14,1.07,true);
+      for(const side of [-1,1])for(const depth of [-1,1])box(group,materials.polished,side*.82,.96,depth*.52,.066,1.58,.066);
+      box(group,materials.glass,0,1.,.52,1.63,1.52,.022);box(group,materials.glass,-.82,1.,0,.022,1.5,1.03);box(group,materials.glass,.82,1.,0,.022,1.5,1.03);box(group,materials.rubber,.62,1.09,.561,.075,.29,.076);
+      const dish=cylinder(group,materials.amber,0,.42,0,.52,.14);ring(group,materials.polished,0,.398,0,.54,.038);cylinder(group,materials.frame,0,.34,0,.58,.12);
+      pipe(group,materials.copper,[[0,1.8,0],[0,2.11,0],[.25,2.29,0],[.86,2.29,0],[1.02,2.11,0],[1.02,.4,0]],.052);
+      const droplets=[];for(let index=0;index<18;index++)droplets.push(sphere(group,materials.led,0,0,0,.024+(index%3)*.012));
+      return {dish,droplets};
+    }
+    function sampleModel(group){
+      cylinder(group,materials.frame,0,.15,0,.71,.27,true);ring(group,materials.amberGlow,0,.26,0,.654,.031);
+      const {jar,fluid}=bottle(group,0,.3,0,1.56,materials.amberBright);
+      cylinder(group,materials.glass,0,1.13,0,.58,1.70).renderOrder=9;
+      ring(group,materials.polished,0,1.99,0,.578,.022);return {jar,fluid};
+    }
+    function moleculeModel(group,type){
+      const atom=(color,point,radius=.15)=>sphere(group,materials[color],...point,radius);
+      const bond=(start,end)=>rod(group,materials.metal,start,end,.048);
+      if(type==='koh'){
+        atom('violet',[-.65,0,0],.30);bond([-.47,0,0],[.04,0,0]);atom('oxygen',[.22,0,0],.23);bond([.22,0,0],[.62,.23,0]);atom('hydrogen',[.67,.27,0],.14);return;
+      }
+      const branches=(type==='triglyceride')?3:1, length={triglyceride:6,fame:8,glycerol:3,methanol:1,ffa:7,ester:8}[type]||5;
+      for(let branch=0;branch<branches;branch++){
+        const points=[];
+        for(let index=0;index<length;index++){
+          const site=[(index-(length-1)/2)*.43,(branch-(branches-1)/2)*.63+((index%2)*.18-.08),(index%3-1)*.16];points.push(site);atom('carbon',site,.166);
+          if(index)bond(points[index-1],site);if(branch&&index===0)bond([site[0],site[1]-.63,site[2]],site);
+          const hyd=[site[0]-.12,site[1]+.23,site[2]+.24];bond(site,hyd);atom('hydrogen',hyd,.084);
+          if((type==='glycerol'||index===0)||(index===length-1&&['ffa','ester','fame'].includes(type))){const red=[site[0]-.10,site[1]-.3,site[2]-.21];bond(site,red);atom('oxygen',red,.128);}
+        }
+        if(type==='methanol'){const site=points[0];for(const hyd of [[.26,.06,.06],[-.23,.09,.12]]){bond(site,hyd);atom('hydrogen',hyd,.1);}const red=[-.10,-.38,-.37],hyd=[-.21,-.62,-.42];bond(red,hyd);atom('hydrogen',hyd,.09);}
+      }
+    }
+    function batchRoomBoxes(stage){
+      const batches=new Map();
+      for(const object of stage.children){
+        if(!object.isMesh||object.geometry!==geometry.cube||!object.material.isMeshStandardMaterial||object.material.transparent)continue;
+        const key=`${object.material.uuid}:${object.castShadow}:${object.receiveShadow}`;
+        if(!batches.has(key))batches.set(key,[]);batches.get(key).push(object);
+      }
+      for(const items of batches.values()){
+        if(items.length<4)continue;
+        const first=items[0],batch=new T.InstancedMesh(geometry.cube,first.material,items.length);
+        batch.castShadow=first.castShadow;batch.receiveShadow=first.receiveShadow;
+        items.forEach((object,index)=>{object.updateMatrix();batch.setMatrixAt(index,object.matrix);stage.remove(object);});
+        batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();stage.add(batch);
+      }
+    }
+    function buildStage(){
+      materials={frame:mat(0x233b38,.58,.34),wall:mat(0x506a60,.20,.82),wallShadow:mat(0x263f38,.23,.74),cabinet:mat(0x426a56,.31,.49),darkMetal:mat(0x3c5653,.72,.29),metal:mat(0xa0aba1,.74,.26),polished:mat(0xc0c7b8,.82,.18),rubber:mat(0x192927,.13,.77),ceramic:mat(0xa6b5aa,.24,.46),copper:mat(0xad854f,.66,.35),sticker:mat(0xc7cfad,.04,.66),cream:mat(0xdbe3c7,.1,.55),glass:mat(0x9cd7cd,.08,.18,{transparent:true,opacity:.27,depthWrite:false,side:T.DoubleSide}),water:mat(0x5ca9ae,.18,.26,{transparent:true,opacity:.79}),glycerol:mat(0x744121,.19,.34),amber:mat(0xd4942b,.29,.27),amberBright:bright(0xe6a43b,.43),amberGlow:bright(0xffc66b,.88),led:bright(0x9edcc0,.7),lamp:bright(0xd5e8d4,1.7),mark:mat(0xcaa755,.12,.62),carbon:mat(0x586962,.62,.30),hydrogen:mat(0xe4e9d7,.20,.29),oxygen:mat(0xce694e,.36,.29),violet:mat(0x9f8eac,.31,.37)};
+      materials.halo=paintedCanvas(96,96,(ctx,w,h)=>{const gradient=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gradient.addColorStop(0,'#ffffffaf');gradient.addColorStop(.37,'#ffffff52');gradient.addColorStop(1,'#ffffff00');ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);});
+      geometry={cube:new T.BoxGeometry(1,1,1),cylinder:new T.CylinderGeometry(1,1,1,24),sphere:new T.SphereGeometry(1,16,12),planar:new T.PlaneGeometry(1,1)};
+      const stage=new T.Scene();stage.background=new T.Color(0x243c34);stage.fog=new T.FogExp2(0x2b473d,.028);
+      const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.29;renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('aria-label','Pandangan laboratorium 3D');$('scene').append(renderer.domElement);
+      const reflectScene=new T.Scene();reflectScene.background=new T.Color(0x6d8377);
+      const reflectCard=(color,position,size)=>{const item=new T.Mesh(geometry.cube,new T.MeshBasicMaterial({color}));item.position.set(...position);item.scale.set(...size);reflectScene.add(item);};
+      reflectCard(0xd4e9e0,[0,4,0],[5,.1,1]);reflectCard(0xc9b180,[-4,0,1],[.1,4,2]);reflectCard(0x253b2e,[3,-2,0],[.2,4,8]);reflectCard(0xc6eee0,[2,1,-4],[.7,4,.1]);reflectCard(0x2a432f,[0,-3,0],[8,.1,7]);reflectCard(0x9ab4a0,[0,2,4],[4,2,.1]);
+      const generator=new T.PMREMGenerator(renderer);const reflect=generator.fromScene(reflectScene,.05);stage.environment=reflect.texture;stage.environmentIntensity=.74;generator.dispose();reflectScene.traverse(object=>{if(object.isMesh)object.material.dispose();});
+      const camera=new T.PerspectiveCamera(53,1,.065,58);camera.rotation.order='YXZ';
+      stage.add(new T.HemisphereLight(0xb8d9cf,0x506044,2.12));
+      const key=new T.DirectionalLight(0xe6f3df,2.8);key.position.set(5.4,7.4,1);key.target.position.set(0,0,-4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-12;key.shadow.camera.right=12;key.shadow.camera.top=9;key.shadow.camera.bottom=-9;key.shadow.normalBias=.045;key.shadow.bias=-.0004;stage.add(key,key.target);
+      const fill=new T.DirectionalLight(0x88c8d2,1.35);fill.position.set(-6,4,8);stage.add(fill);
+      const glow=new T.PointLight(0xffba64,28,7,2);glow.position.set(5.2,2.5,-2.1);stage.add(glow);
+      const limelight=new T.PointLight(0x8bc4a6,18,13,2);limelight.position.set(2.4,3.5,-7.1);stage.add(limelight);
+      const floorTex=paintedCanvas(256,256,(ctx,w,h)=>{
+        ctx.fillStyle='#777e72';ctx.fillRect(0,0,w,h);for(let index=0;index<1850;index++){const xx=(index*121.127)%w,yy=(index*83.211+Math.floor(index/128)*43)%h;ctx.fillStyle=index%3?'#c0c4b318':'#394a3e26';ctx.fillRect(xx,yy,2+(index%3),1+(index%2));}ctx.strokeStyle='#394b43';ctx.strokeRect(1,1,w-2,h-2);ctx.strokeStyle='#c5c9b355';ctx.strokeRect(3,3,w-6,h-6);
+      });floorTex.wrapS=floorTex.wrapT=T.RepeatWrapping;floorTex.repeat.set(15,13);
+      const floor=mesh(stage,geometry.planar,mat(0xaab6a4,.24,.55,{map:floorTex}),0,0,0);floor.rotation.x=-Math.PI/2;floor.scale.set(20,17,1);floor.receiveShadow=true;
+      box(stage,materials.wall,0,2.42,-8.5,20,4.85,.24,true);box(stage,materials.wall,0,2.42,8.5,20,4.85,.24,true);box(stage,materials.wall,-10,2.42,0,.24,4.85,17,true);box(stage,materials.wall,10,2.42,0,.24,4.85,17,true);box(stage,materials.wallShadow,0,4.88,0,20,.13,17);
+      for(let index=0;index<11;index++){
+        const xx=-9.2+index*1.84;box(stage,materials.wallShadow,xx,.77,-8.355,1.815,1.55,.07);box(stage,materials.wallShadow,xx,.77,8.355,1.815,1.55,.07);
+        box(stage,materials.darkMetal,xx,3.39,-8.345,.07,2.74,.109);
+      }
+      for(const side of [-1,1]){
+        box(stage,materials.polished,0,1.55,side*8.34,20,.058,.10);box(stage,materials.cabinet,0,3.76,side*8.33,20,.19,.12);box(stage,materials.wallShadow,side*9.84,1,0,.10,2,17);box(stage,materials.metal,side*9.79,2.02,0,.11,.051,17);
+        for(let index=0;index<6;index++){const xx=-8.7+index*3.36;box(stage,materials.frame,xx,4.6,0,.15,.32,17);}
+      }
+      for(const row of [-5.9,-1.45,3.55,7.1])for(const xx of [-5.6,.02,5.6]){box(stage,materials.frame,xx,4.68,row,3.11,.16,.48);box(stage,materials.lamp,xx,4.573,row,2.82,.045,.29);}
+      for(const zz of [-7,-4,-1,2,5,8]){box(stage,materials.frame,9.72,3.47,zz,.22,2.7,.12,true);box(stage,materials.darkMetal,-9.8,3.47,zz,.16,2.68,.11);}
+      for(const xx of [-8.8,-1.25,6.72,8.85]){box(stage,materials.frame,xx,2.43,-8.26,.16,4.74,.35,true);box(stage,materials.polished,xx,3.91,-8.06,.21,.085,.4);}
+      label(stage,'REACTION DIVISION','NORTH WING  /  FACILITY 01',3.49,3.85,-8.30,4.43,1.17);
+      label(stage,'BL / 01','AUTHORIZED RESEARCH AREA',-5.72,3.28,-8.32,2.90,.77,'light');
+      const wing=label(stage,'SAMPLE ARCHIVE','RENEWABLE FUELS DIVISION',9.83,3.42,2.52,3.44,.91);wing.rotation.y=-Math.PI/2;
+      const door=label(stage,'01','FACILITY ACCESS',-9.82,2.45,5.41,1.65,.54,'light');door.rotation.y=Math.PI/2;
+      box(stage,materials.darkMetal,.85,3.01,-8.21,3.7,.17,.23);pipe(stage,materials.polished,[[-.94,3.03,-8.06],[-.97,4.23,-8.06],[-.78,4.45,-8.06],[3.04,4.45,-8.06],[3.30,4.22,-8.06],[3.30,2.76,-8.06]],.105);
+      pipe(stage,materials.copper,[[1.1,2.24,-8.07],[1.1,4.28,-8.07],[1.34,4.54,-8.07],[7.47,4.54,-8.07],[7.81,4.2,-8.07],[7.81,2.4,-8.07]],.065);
+      const fans=[];
+      for(const xx of [-6.55,8.16]){
+        const fan=new T.Group();fan.position.set(xx,3.48,-8.30);stage.add(fan);box(fan,materials.frame,0,0,0,1.39,1.39,.22);const casing=ring(fan,materials.polished,0,0,.13,.55,.055);casing.rotation.x=0;
+        const rotary=new T.Group();fan.add(rotary);rotary.position.z=.124;
+        for(let index=0;index<5;index++){const blade=new T.Group();blade.rotation.z=index*2*Math.PI/5;rotary.add(blade);const bladePlate=box(blade,materials.darkMetal,.21,.17,0,.52,.16,.045);bladePlate.rotation.z=.26;}
+        const hub=cylinder(fan,materials.polished,0,0,.17,.15,.12);hub.rotation.x=Math.PI/2;fans.push(rotary);
+      }
+      const colliders=[];
+      function obstacle(x,z,w,d,height=2.55){const area=new T.Box3(new T.Vector3(x-w/2,0,z-d/2),new T.Vector3(x+w/2,height,z+d/2));colliders.push({x,z,w,d,area});}
+      for(const [xx,zz] of [[-8.82,-7.48],[8.82,-1.93],[-9.05,6.76],[.3,-7.66]]){
+        box(stage,materials.cabinet,xx,1.38,zz,1.33,2.76,.9,true);box(stage,materials.frame,xx,.09,zz,1.35,.15,.95);for(const dd of [-.32,.32]){box(stage,materials.darkMetal,xx+dd,1.46,zz+.468,.6,2.35,.06);box(stage,materials.polished,xx+dd*.48,1.55,zz+.521,.042,.38,.049);}
+        label(stage,'STORAGE','SIMULATION ONLY',xx,2.52,zz+.505,.94,.27);obstacle(xx,zz,1.36,.94);
+      }
+      for(let index=0;index<19;index++){
+        const zz=-6.88+index*.46;box(stage,materials.mark,2.57,.013,zz,.054,.017,.24);box(stage,materials.mark,-5.36,.012,zz,.054,.017,.24);
+      }
+      for(let index=0;index<12;index++){const strip=box(stage,index%2?materials.mark:materials.frame,2.94+index*.29,.016,-2.97,.28,.016,.095);strip.rotation.y=-.24;}
+      const proxies=[], indicators=[], animations={};
+      for(const [id,item] of Object.entries(stations)){
+        const group=new T.Group();group.position.set(item.spot[0],0,item.spot[1]);stage.add(group);if(id==='separator'||id==='dry')group.rotation.y=-Math.PI/13;if(id==='wash'||id==='final')group.rotation.y=Math.PI/16;
+        const [width,depth,height]=item.box;obstacle(...item.spot,width,depth);
+        const proxy=new T.Mesh(geometry.cube,new T.MeshBasicMaterial({visible:false}));proxy.position.set(item.spot[0],height/2,item.spot[1]);proxy.scale.set(width+.10,height,depth+.18);proxy.userData.station=id;stage.add(proxy);proxies.push(proxy);
+        if(id!=='reactor')bench(group,width-.08,depth-.09);
+        const apparatus=new T.Group();apparatus.position.set(id==='reactor'?0:-.24,id==='reactor'?0:1.063,-.10);group.add(apparatus);
+        if(id==='reactor'){
+          animations.reactor=reactorModel(apparatus);apparatus.scale.set(1.08,1.03,1.08);
+          labMonitor(group,-1.44,1.02,.53,item.code,0,.76);box(group,materials.frame,-1.45,.52,.47,.86,1.02,.72,true);box(group,materials.cabinet,-1.45,.61,.851,.75,.69,.06);label(group,'CONTROL','REACTION BAY',-1.47,.60,.89,.58,.20);
+          const base=box(group,materials.frame,0,.072,0,3.18,.125,2.66,true);base.receiveShadow=true;
+        }else{
+          label(group,item.code,item.name.toUpperCase(),0,.84,depth*.5-.037,Math.min(width*.64,1.89),.26);
+          if(id==='condenser') animations.condenser=condenserModel(apparatus);
+          if(id==='separator') animations.separator=separatorModel(apparatus);
+          if(id==='wash') animations.wash=washModel(apparatus);
+          if(id==='dry'){animations.dry=dryerModel(apparatus);apparatus.scale.setScalar(.81);}
+          if(id==='final') animations.final=sampleModel(apparatus);
+          if(id==='support'){
+            box(apparatus,materials.polished,.12,.18,0,.85,.34,.68,true);box(apparatus,materials.frame,.12,.38,-.02,.75,.07,.52,true);label(apparatus,'MASS','BALANCE',.12,.14,.348,.53,.16);bottle(apparatus,-.55,0,-.12,.83,materials.glycerol);bottle(apparatus,.88,0,-.2,.63);labMonitor(group,-.79,1.06,-.42,'EQ',.14,.64);
+          }
+          if(id==='ester'||id==='trans'){
+            labMonitor(group,.87,1.07,-.27,item.code,-.11,.70);cylinder(apparatus,materials.frame,-.25,.12,0,.62,.22,true);ring(apparatus,materials.led,-.25,.23,0,.57,.022);
+            const molecular=new T.Group();molecular.position.set(-.25,.79,0);molecular.scale.setScalar(.48);moleculeModel(molecular,id==='ester'?'ffa':'triglyceride');apparatus.add(molecular);animations[id]=molecular;bottle(apparatus,-.92,0,-.26,.62);
+          }
+        }
+        const pilot=sphere(group,id==='reactor'?materials.amberGlow:materials.led,width*.37,id==='reactor'?1.1:1.13,depth*.40,.047);indicators.push(pilot);
+      }
+      const cart=new T.Group();cart.position.set(.7,0,1.35);stage.add(cart);bench(cart,1.75,.87);obstacle(.7,1.35,1.81,.91,1.62);
+      for(let index=0;index<4;index++)bottle(cart,-.58+index*.36,1.06,-.04,.58+(index%2)*.12,index%2?materials.amber:materials.water);
+      const rail=new T.Group();rail.position.set(8.90,0,-7.55);stage.add(rail);pipe(rail,materials.polished,[[-4.9,2.65,0],[-4.9,3.09,0],[-4.69,3.33,0],[-.2,3.33,0],[.06,3.04,0],[.06,2.1,0]],.13);pipe(rail,materials.glass,[[-4.1,2.30,0],[-4.1,2.67,0],[-3.88,2.84,0],[-.55,2.84,0],[-.36,2.64,0],[-.36,2.21,0]],.11);
+      for(const [xx,zz,ww,dd] of [[4.55,-4.65,3.2,2.65],[-7.3,-.7,2.7,1.6],[8,.15,2.32,1.55]]){
+        const shadowMap=paintedCanvas(64,64,(ctx,w,h)=>{const grad=ctx.createRadialGradient(w/2,h/2,3,w/2,h/2,w/2);grad.addColorStop(0,'#0b231ce5');grad.addColorStop(.58,'#0e291e57');grad.addColorStop(1,'#15291f00');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);});const contact=mesh(stage,geometry.planar,new T.MeshBasicMaterial({map:shadowMap,transparent:true,depthWrite:false}),xx,.022,zz);contact.scale.set(ww*1.9,dd*1.9,1);contact.rotation.x=-Math.PI/2;
+      }
+      beacon=new T.Group();const beaconRing=ring(beacon,materials.led,0,0,0,.76,.025);beaconRing.scale.z=.62;box(beacon,materials.led,0,.05,0,.10,.07,.10);beacon.visible=false;stage.add(beacon);
+      batchRoomBoxes(stage);stage.updateMatrixWorld(true);
+      world={stage,renderer,camera,reflect,colliders,proxies,indicators,fans,animations,key,ray:new T.Raycaster(),rayPoint:new T.Vector3(),size:{w:0,h:0},quality:''};
+      bindScene();
+    }
+    const mix = (first,second,amount) => first+(second-first)*amount;
+    const mobile = matchMedia('(pointer: coarse)');
+    function bindScene(){
+      const canvas=world.renderer.domElement;
+      window.addEventListener('pagehide',()=>{if(ready&&saved&&(screen==='play'||screen==='panel'))save(true);});
+      canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();ready=false;bootIssue='Konteks WebGL terputus. Muat ulang untuk melanjutkan.';showBootError();if(screen!=='menu')goMenu();});
+      canvas.addEventListener('pointerdown',event=>{
+        if(screen!=='play'||document.pointerLockElement===canvas||event.button!==0)return;
+        lookDrag={id:event.pointerId,x:event.clientX,y:event.clientY,moved:0};canvas.setPointerCapture?.(event.pointerId);
+      });
+      canvas.addEventListener('pointermove',event=>{
+        if(!lookDrag||lookDrag.id!==event.pointerId||screen!=='play'||document.pointerLockElement===canvas)return;
+        const dx=event.clientX-lookDrag.x,dy=event.clientY-lookDrag.y;lookDrag.x=event.clientX;lookDrag.y=event.clientY;lookDrag.moved+=Math.abs(dx)+Math.abs(dy);turn(dx,dy,1.55);
+      });
+      canvas.addEventListener('pointerup',event=>{
+        if(!lookDrag||lookDrag.id!==event.pointerId)return;const moved=lookDrag.moved;lookDrag=null;
+        if(moved<5&&!mobile.matches&&pointerPossible&&screen==='play')takePointer();
+      });
+      canvas.addEventListener('pointercancel',()=>{lookDrag=null;});
+      document.addEventListener('mousemove',event=>{if(screen==='play'&&document.pointerLockElement===canvas)turn(event.movementX,event.movementY);});
+      document.addEventListener('pointerlockchange',()=>{
+        const locked=document.pointerLockElement===canvas;$('drag-notice').hidden=locked;
+        if(!locked&&screen==='play')openPanel('pause');
+      });
+      document.addEventListener('pointerlockerror',()=>{if(screen==='play'){pointerPossible=false;$('drag-notice').hidden=false;}});
+      for(const button of document.querySelectorAll('[data-key]')){
+        const key=button.dataset.key;
+        button.addEventListener('pointerdown',event=>{event.preventDefault();button.setPointerCapture?.(event.pointerId);keys.add(key);});
+        for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,()=>keys.delete(key));
+      }
+    }
+    function turn(x,y,factor=1){const sensitivity=(.0008+clamp(Number(settings.sensitivity),5,100)*.000036)*factor;player.yaw-=x*sensitivity;player.pitch=clamp(player.pitch-y*sensitivity,-1.43,1.43);}
+    function takePointer(){
+      if(!world||document.pointerLockElement===world.renderer.domElement)return;
+      $('drag-notice').hidden=false;
+      if(!pointerPossible||mobile.matches||!world.renderer.domElement.requestPointerLock)return;
+      try{const pending=world.renderer.domElement.requestPointerLock();if(pending?.catch)pending.catch(()=>{pointerPossible=false;$('drag-notice').hidden=false;});}catch{pointerPossible=false;}
+    }
+    function leavePointer(){keys.clear();lookDrag=null;if(document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();}
+    function movePlayer(dt,time){
+      const vertical=Number(keys.has('KeyW'))-Number(keys.has('KeyS')),side=Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
+      const arrowX=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),arrowY=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
+      if(arrowX||arrowY)turn(arrowX*dt*435,arrowY*dt*435);
+      const sprint=keys.has('ShiftLeft')||keys.has('ShiftRight'), velocity=(sprint?5.55:3.20)/Math.max(1,Math.hypot(side,vertical));
+      const towardX=(side*Math.cos(player.yaw)-vertical*Math.sin(player.yaw))*velocity,towardZ=(-side*Math.sin(player.yaw)-vertical*Math.cos(player.yaw))*velocity;
+      const drag=1-Math.exp(-dt*13);player.vx=mix(player.vx,towardX,drag);player.vz=mix(player.vz,towardZ,drag);
+      const collide=(x,z)=>Math.abs(x)>9.57||Math.abs(z)>8.08||world.colliders.some(block=>Math.abs(x-block.x)<block.w*.5+.265&&Math.abs(z-block.z)<block.d*.5+.265);
+      const nextX=player.x+player.vx*dt,nextZ=player.z+player.vz*dt;
+      if(!collide(nextX,player.z))player.x=nextX;else player.vx=0;
+      if(!collide(player.x,nextZ))player.z=nextZ;else player.vz=0;
+      if(keys.has('Space')&&player.y===0&&player.vy===0){player.vy=4.8;keys.delete('Space');}
+      player.vy-=13.6*dt;player.y=Math.max(0,player.y+player.vy*dt);if(player.y===0)player.vy=0;
+      const moving=Math.hypot(player.vx,player.vz)>.45, wave=moving&&player.y===0&&settings.motion?Math.sin(time*(sprint?17:11))*.026:0;
+      world.camera.position.set(player.x,1.66+player.y+wave,player.z);world.camera.rotation.set(player.pitch,player.yaw,0,'YXZ');
+      if(moving&&player.y===0&&time>footAt&&settings.sound&&AudioEngine){
+        footAt=time+(sprint?.32:.48);const tap=AudioEngine.createOscillator(), gain=AudioEngine.createGain(), now=AudioEngine.currentTime;tap.frequency.setValueAtTime(76,now);tap.frequency.exponentialRampToValueAtTime(28,now+.073);gain.gain.setValueAtTime(.036*settings.volume/100,now);gain.gain.setTargetAtTime(0,now+.018,.014);tap.connect(gain);gain.connect(AudioEngine.destination);tap.start();tap.stop(now+.09);
+      }
+    }
+    function worldTarget(){const mission=missions[progress.mission];return mission?.stations.find(id=>!progress.tasks[progress.mission]?.[`done-${id}`])||'final';}
+    const approaches={reactor:[4.55,-2.58],condenser:[8.05,-3.34],separator:[8.18,1.36],support:[-7.3,.66],ester:[-6.95,-4.38],trans:[-2.8,-4.37],wash:[-7.45,2.68],dry:[7.85,4.03],final:[-2.75,4.39]};
+    function findInteraction(){
+      const objective=worldTarget(), info=stations[objective], [goalX,goalZ]=approaches[objective], dist=Math.hypot(goalX-player.x,goalZ-player.z);
+      let bearing=Math.atan2(-(goalX-player.x),-(goalZ-player.z))-player.yaw;bearing=Math.atan2(Math.sin(bearing),Math.cos(bearing));
+      const direction=dist<1.25?'Dekat':Math.abs(bearing)>.35?(bearing>0?'←':'→'):'↑';
+      const guide=`${icon('compass')} ${info.code} · ${direction} ${Math.round(dist)} m`;
+      if(guide!==lastGuide){lastGuide=guide;$('hud-guide').innerHTML=guide;}
+      beacon.visible=true;beacon.position.set(goalX,.035,goalZ);
+      world.camera.updateMatrixWorld();world.ray.setFromCamera({x:0,y:0},world.camera);world.ray.far=4.1;
+      const hit=world.ray.intersectObjects(world.proxies,false)[0];
+      let id=hit?.object.userData.station||null;
+      if(id){
+        const target=stations[id].spot;
+        for(const block of world.colliders){
+          if(block.x===target[0]&&block.z===target[1])continue;
+          const blocker=world.ray.ray.intersectBox(block.area,world.rayPoint);if(blocker&&blocker.distanceTo(world.camera.position)<hit.distance-.07){id=null;break;}
+        }
+      }
+      if(nearby!==id){nearby=id;$('action-prompt').hidden=!id;$('crosshair').classList.toggle('hot',Boolean(id));if(id){const inSurvey=progress.mission===0&&missions[0].stations.includes(id)&&!progress.tasks[0]?.[`done-${id}`];$('action-prompt').innerHTML=`<strong>[E] INTERACT</strong> ${inSurvey?`Peralatan ${stations[id].code}`:stations[id].name}`;}}
+    }
+    function resizeWorld(){
+      const {renderer,camera,size,key}=world,w=$('scene').clientWidth,h=$('scene').clientHeight;if(!w||!h)return;
+      if(w===size.w&&h===size.h&&world.quality===settings.quality)return;
+      size.w=w;size.h=h;world.quality=settings.quality;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,settings.quality==='high'?1.7:settings.quality==='low'?.85:1.21));renderer.setSize(w,h,false);
+      renderer.shadowMap.enabled=settings.quality!=='low';key.castShadow=settings.quality!=='low';renderer.shadowMap.needsUpdate=true;
+      camera.aspect=w/h;camera.fov=screen==='menu'?(w/h<1.05?53:45):58;camera.updateProjectionMatrix();
+    }
+    function simulateModel(type,model,time,sim=0){
+      if(type==='reactor'){
+        model.halo.material.opacity=.24+Math.sin(time*4)*.022+sim*.17;
+        for(const [index,bubble] of model.bubbles.entries()){
+          const step=(time*(.32+sim*.34)+index*.123)%1;
+          bubble.position.set(.11+Math.sin(index*1.6+time*.55)*.27,1.86+step*.54,1.106);bubble.visible=(Math.abs(bubble.position.x-.11)**2+(bubble.position.y-2.13)**2)<.151;
+        }
+      }
+      if(type==='condenser')model.droplets.forEach((bubble,index)=>{bubble.position.y=-.79+1.58*((time*.40+index*.21)%1);});
+      if(type==='separator'){model.upper.position.y=Math.sin(time*3)*.01*(1-sim);model.lower.position.y=-Math.sin(time*3)*.012*(1-sim);}
+      if(type==='wash')model.drips.forEach((drop,index)=>{drop.position.set(Math.sin(index*2.5)*.39,.29+1.05*((time*.61+index*.133)%1),Math.cos(index*4)*.31);drop.visible=sim<.94||index%5===0;});
+      if(type==='dry'){
+        model.dish.material=sim>.88?materials.amberBright:materials.amber;
+        model.droplets.forEach((drop,index)=>{drop.position.set(Math.sin(index*4)*.49,.51+.94*((time*.36+index*.16)%1),Math.cos(index*5)*.40);drop.visible=index<Math.ceil((1-sim)*18);});
+      }
+      if(type==='final')model.jar.rotation.y=time*.18;
+    }
+    function showBootError(){const node=$('load-note');node.textContent=bootIssue;node.classList.add('error');node.hidden=false;}
+    function worldFrame(time,dt){
+      resizeWorld();const camera=world.camera;
+      if(screen==='menu'){
+        const pan=settings.motion?Math.sin(time*.21):0;camera.position.set(7.9+pan*.66,2.56+pan*.07,5.44+pan*.30);camera.lookAt(camera.aspect<1.05?3.7:.40,1.96,-4.65);beacon.visible=false;
+      }else if(screen==='intro'){
+        const fraction=clamp((performance.now()-introStart)/6800,0,1),animated=settings.motion?fraction:0;camera.position.set(mix(8.4,.87,animated),mix(3.17,1.71,animated),mix(5.09,5.67,animated));camera.lookAt(mix(3.5,2.7,animated),mix(2,1.62,animated),-4.8);beacon.visible=false;
+        if(fraction===1)enterPlay(false);
+      }else if(screen==='play'){movePlayer(dt,time);findInteraction();}
+      if(settings.motion){world.fans.forEach((fan,index)=>{fan.rotation.z=time*(index?1.65:-1.4);});world.indicators.forEach((led,index)=>led.scale.setScalar(.043+Math.sin(time*3.1+index*1.5)*.009));}
+      monitorSignals.forEach(({sweep,led},index)=>{sweep.visible=settings.motion;sweep.position.x=-.43+.86*((time*.37+index*.33)%1);led.scale.setScalar(settings.motion?.016+Math.sin(time*4+index)*.006:.021);});
+      const animatedTime=settings.motion?time:0;
+      for(const [name,model] of Object.entries(world.animations)){if(name==='trans'||name==='ester')model.rotation.y=animatedTime*.35;else simulateModel(name,model,animatedTime,name==='separator'?.9:0);}
+      world.renderer.render(world.stage,camera);
+    }
+    const viewMarkup=(label='Modul visualisasi 3D',extra='Tarik untuk memutar')=>`<div class="viz" id="viz"><span class="viz-label viz-top" id="viz-status">${label}</span><span class="viz-label" id="viz-hint">${extra}</span></div>`;
+    function backdropScene(){
+      const stage=new T.Scene();stage.environment=world.reflect.texture;stage.environmentIntensity=.9;stage.add(new T.HemisphereLight(0xe5f4de,0x688172,2.19));
+      const light=new T.DirectionalLight(0xeff7d2,2.9);light.position.set(3,5,4);stage.add(light);
+      const rim=new T.DirectionalLight(0x91d2d0,1.9);rim.position.set(-3,2,-2);stage.add(rim);return stage;
+    }
+    function clearView(){
+      if(!preview?.stage)return;
+      preview.stage.traverse(object=>{if(object.isMesh&&!Object.values(geometry).includes(object.geometry)&&!Object.values(shape).includes(object.geometry))object.geometry.dispose();if(object.isSprite)object.material.dispose();if(object.isMesh&&object.material.isMeshBasicMaterial&&object.material.map){object.material.map.dispose();object.material.dispose();}});
+      preview.stage=null;preview.holder=null;preview.pick=null;preview.timeline=null;
+    }
+    function openView(type,variant=null,pick=null){
+      if(!ready||!$('viz'))return;
+      try{
+        clearView();
+        if(!preview){const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;preview={renderer,ray:new T.Raycaster()};}
+        const holder=$('viz'),canvas=preview.renderer.domElement;holder.append(canvas);canvas.setAttribute('aria-label','Model 3D yang dapat diputar dengan seret atau tombol panah');canvas.tabIndex=0;
+        const stage=backdropScene(), group=new T.Group();stage.add(group);
+        const builder={reactor:reactorModel,condenser:condenserModel,separator:separatorModel,wash:washModel,dry:dryerModel,final:sampleModel};
+        const camera=new T.PerspectiveCamera(36,1,.05,35);
+        const center={reactor:1.96,condenser:1.15,separator:1.25,wash:.94,dry:1.1,final:1.05,molecule:0,support:.65}[type];
+        const distance={reactor:8.45,condenser:4.75,separator:5.24,wash:4.25,dry:5.0,final:4.48,molecule:5.65,support:4.05}[type];
+        let model=null;
+        if(builder[type])model=builder[type](group);
+        else if(type==='molecule')moleculeModel(group,variant);
+        else{box(group,materials.polished,0,.25,0,1.44,.50,1.08,true);box(group,materials.frame,0,.52,-.09,1.30,.10,.86);box(group,materials.led,0,.29,.548,.54,.105,.022);bottle(group,0,.57,-.08,.74);}
+        if(type!=='molecule'){const baseY=type==='reactor'?-.06:-.05;const base=cylinder(stage,materials.frame,0,baseY,0,type==='reactor'?1.66:1.02,.08);base.receiveShadow=true;}
+        Object.assign(preview,{holder,stage,group,camera,model,type,center,distance,pick,spin:.19,tilt:0,drag:null,w:0,h:0,timeline:null,effect:null,ratio:0});
+        canvas.onpointerdown=event=>{if(event.button!==0)return;preview.drag={x:event.clientX,y:event.clientY,sum:0,id:event.pointerId};canvas.setPointerCapture?.(event.pointerId);};
+        canvas.onpointermove=event=>{if(!preview.drag)return;const dx=event.clientX-preview.drag.x,dy=event.clientY-preview.drag.y;preview.drag={...preview.drag,x:event.clientX,y:event.clientY,sum:preview.drag.sum+Math.abs(dx)+Math.abs(dy)};preview.spin+=dx*.014;preview.tilt=clamp(preview.tilt-dy*.005,-.38,.55);};
+        canvas.onpointerup=event=>{
+          if(!preview.drag)return;const moved=preview.drag.sum;preview.drag=null;
+          if(moved<7&&preview.pick&&preview.type==='separator'){
+            const rect=canvas.getBoundingClientRect();preview.ray.setFromCamera({x:(event.clientX-rect.left)/rect.width*2-1,y:1-(event.clientY-rect.top)/rect.height*2},preview.camera);
+            const hit=preview.ray.intersectObjects([preview.model.upper,preview.model.lower])[0];if(hit)preview.pick(hit.object===preview.model.upper?'upper':'lower');
+          }
+        };
+        canvas.onpointercancel=()=>{preview.drag=null;};
+        canvas.onkeydown=event=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.code))return;event.preventDefault();if(event.code==='ArrowLeft')preview.spin-=.19;if(event.code==='ArrowRight')preview.spin+=.19;if(event.code==='ArrowUp')preview.tilt=clamp(preview.tilt+.08,-.38,.55);if(event.code==='ArrowDown')preview.tilt=clamp(preview.tilt-.08,-.38,.55);};
+      }catch{const node=$('viz');if(node)node.insertAdjacentHTML('beforeend','<span class="viz-label">Model tidak tersedia. Gunakan kontrol teks.</span>');}
+    }
+    function previewFrame(time){
+      if(!preview?.holder?.isConnected||!preview.stage)return;
+      const width=preview.holder.clientWidth,height=preview.holder.clientHeight;if(!width||!height)return;
+      if(width!==preview.w||height!==preview.h){preview.w=width;preview.h=height;preview.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));preview.renderer.setSize(width,height,false);preview.camera.aspect=width/height;preview.camera.updateProjectionMatrix();}
+      if(preview.timeline){const {start,duration}=preview.timeline;preview.ratio=clamp((performance.now()-start)/duration,0,1);}
+      const angle=preview.spin+(settings.motion?time*(preview.type==='molecule'?.24:preview.type==='final'?.18:.04):0);
+      const distance=preview.distance*Math.max(1,.92/preview.camera.aspect);preview.camera.position.set(Math.sin(angle)*distance,preview.center+distance*(.155+preview.tilt),Math.cos(angle)*distance);preview.camera.lookAt(0,preview.center,0);
+      if(preview.model)simulateModel(preview.type,preview.model,settings.motion?time:preview.ratio*.5,preview.ratio);
+      if(preview.type==='separator'&&preview.model){
+        const {model,ratio,effect}=preview, blend=settings.motion&&effect!=='drain'?1-ratio:0;
+        model.upper.rotation.z=.14*blend*Math.sin(time*4);model.lower.rotation.z=-.1*blend*Math.sin(time*4);
+        if(effect==='drain'){
+          model.lower.scale.y=Math.max(.001,1-ratio);model.lower.position.y=.9*ratio;model.upper.position.y=-.142*ratio;
+          model.stream.visible=ratio>.025&&ratio<.98;model.catchFluid.visible=ratio>.01;model.catchFluid.scale.y=Math.max(.001,.51*ratio);model.catchFluid.position.y=.037+.253*ratio;
+        }
+      }
+      preview.renderer.render(preview.stage,preview.camera);
+    }
+    let lastTime=0;
+    function frame(stamp){
+      requestAnimationFrame(frame);const time=stamp/1000, dt=clamp(time-lastTime,0,.045);lastTime=time;
+      if(ready&&world){worldFrame(time,dt);previewFrame(time);}
+    }
+    function resetPlayer(checkpoint){
+      const [x,z,yaw,pitch]=Array.isArray(checkpoint)&&checkpoint.length===4&&checkpoint.every(Number.isFinite)?checkpoint:[.7,5.8,-.29,0];
+      Object.assign(player,{x,z,yaw,pitch,y:0,vx:0,vz:0,vy:0});nearby=null;$('action-prompt').hidden=true;$('crosshair').classList.remove('hot');
+    }
+    function mode(next){screen=next;document.body.classList.toggle('in-game',next!=='menu');$('menu-ui').hidden=next!=='menu';$('play-ui').hidden=next!=='play'&&next!=='panel';$('intro').hidden=next!=='intro';if(world)world.size.w=0;audioLevel();}
+    function enterPlay(lock=true){closeDialog();mode('play');nearby=null;$('action-prompt').hidden=true;$('crosshair').classList.remove('hot');world?.renderer.domElement.focus({preventScroll:true});if(lock)takePointer();else $('drag-notice').hidden=false;}
+    function startGame(isNew){
+      if(!ready){openPanel('unavailable');return;}
+      if(isNew){progress=fresh();save();}
+      if(!storageOK)status('Penyimpanan lokal tidak tersedia. Progres hanya bertahan selama tab ini terbuka.');
+      resetPlayer(progress.position);updateHUD();closeDialog();if(isNew){introStart=performance.now();mode('intro');$('intro').querySelector('button').focus();}else enterPlay();
+    }
+    function goMenu(){if(screen==='play'||screen==='panel')save(true);mode('menu');leavePointer();closeDialog();updateHUD();document.querySelector('[data-action="new"]')?.focus();}
+    const processItems={
+      prep:'Tinjau asam lemak bebas / esterifikasi bila perlu',
+      react:'Transesterifikasi dan pemisahan antar-tahap',
+      split:'Kenali dan pisahkan fase kaya gliserol',
+      wash:'Amati pencucian dan netralitas fase air',
+      dry:'Keringkan sisa air secara konseptual',
+      report:'Tinjau sampel dan susun laporan'
+    };
+    const processOrder=['prep','react','split','wash','dry','report'];
+    const exam=[
+      {prompt:'Mengapa esterifikasi berguna untuk minyak dengan asam lemak bebas tinggi?',options:['Mendorong pembentukan sabun','Mengubah asam lemak bebas menjadi ester','Membentuk kembali trigliserida dari gliserol'],answer:1,why:'Esterifikasi menurunkan jumlah asam lemak bebas yang berpotensi membentuk sabun pada tahap berbasis basa.'},
+      {prompt:'Apa peran metanol dalam pembentukan FAME?',options:['Memberi gugus metil pada produk ester','Berfungsi sebagai lapisan bawah hasil pemisahan','Menunjukkan pH fase air'],answer:0,why:'Metanol adalah reaktan alkohol yang menyumbangkan gugus metil. Metanol toksik dan mudah terbakar.'},
+      {prompt:'Apa peran KOH dalam model transesterifikasi?',options:['Pewarna untuk biodiesel','Pengganti trigliserida','Katalis basa'],answer:2,why:'KOH adalah katalis basa, bukan sumber gugus metil. KOH korosif bagi kulit dan mata.'},
+      {prompt:'Mengapa fase kaya gliserol dipisahkan setelah tahap pertama?',options:['Untuk memperbesar tekanan dalam reaktor','Untuk membantu kelanjutan reaksi menuju produk','Untuk mengubah gliserol menjadi katalis'],answer:1,why:'Model memisahkan salah satu produk sebelum tahap berikutnya. Dalam sistem nyata, laju reaksi dan pembagian zat antar fase juga berperan.'},
+      {prompt:'Apa arti 80/20 dalam model dua tahap?',options:['Pembagian alokasi simbolis antara tahap 1 dan 2','Persentase kemurnian biodiesel','Dosis bahan yang dapat dipakai di laboratorium'],answer:0,why:'Delapan puluh dan dua puluh adalah alokasi dalam model pembelajaran, bukan dosis, target hasil, atau petunjuk laboratorium.'},
+      {prompt:'Pada corong pisah model, fase mana yang berada di atas?',options:['Fase kaya gliserol','Endapan katalis murni','Biodiesel'],answer:2,why:'Fase biodiesel berada di atas fase kaya gliserol yang lebih rapat.'},
+      {prompt:'Pembacaan pH 7 pada tantangan pencucian merujuk pada apa?',options:['pH netral fase air pencuci','Biodiesel pasti memenuhi standar','Semua air telah menguap'],answer:0,why:'pH 7 adalah target netral fase air pada skenario, bukan hasil uji kemurnian biodiesel.'},
+      {prompt:'Apa tujuan pengeringan vakum pada model?',options:['Membuat lebih banyak gliserol','Mengurangi air yang tersisa','Menambahkan air agar warnanya lebih cerah'],answer:1,why:'Tekanan yang lebih rendah membantu sisa air menguap. Kejernihan tidak membuktikan bahwa seluruh air sudah hilang.'},
+      {type:'object',prompt:'Amati alat 3D. Dua jalur mengelilingi bagian dalam tempat uap dapat mengembun. Apa nama alat ini?',options:['Neraca digital','Reaktor','Kondensor','Corong pisah'],answer:2,why:'Jaket kondensor membantu perpindahan panas sehingga uap dapat mengembun menjadi cairan.'},
+      {type:'match',prompt:'Cocokkan zat dengan perannya di model.',labels:['Trigliserida','Metanol','Gliserol','FAME'],options:['Produk ester metil','Reaktan penyumbang gugus metil','Produk samping','Reaktan dari minyak'],answer:[3,1,2,0],why:'Trigliserida berasal dari minyak, metanol menyumbangkan gugus metil, dan hasilnya adalah FAME serta gliserol.'},
+      {type:'order',prompt:'Susun kembali alur konseptual proyek.',answer:processOrder,why:'Skenario dimulai dengan meninjau minyak, kemudian reaksi, pemisahan, pencucian, pengeringan, dan laporan sampel.'},
+      {prompt:'Apakah sampel jernih dan keemasan membuktikan mutu bahan bakar?',options:['Ya, warna sudah cukup','Tidak, diperlukan pengujian mutu yang sesuai','Ya, jika sebelumnya pH air pencuci 7'],answer:1,why:'Penampilan dan pembacaan pH air bukan pengganti pengujian mutu bahan bakar.'}
+    ];
+    const refs = `<div class="text-links"><a href="https://afdc.energy.gov/fuels/biodiesel-production" target="_blank" rel="noopener noreferrer">U.S. DOE · Biodiesel Production and Distribution</a><a href="https://www.sciencedirect.com/science/article/abs/pii/S0378382018312979" target="_blank" rel="noopener noreferrer">Biodiesel production by transesterification in two steps</a><a href="https://doi.org/10.1016/j.cej.2008.07.019" target="_blank" rel="noopener noreferrer">Berrios &amp; Skelton · Comparison of purification methods for biodiesel</a></div>`;
+    const btn = (text,action,variant='',picture='')=>`<button type="button" class="btn ${variant}" data-do="${action}">${picture?icon(picture):''}${text}</button>`;
+    const line = (text,variant='')=>`<div class="callout ${variant}">${text}</div>`;
+    const reactants = 'TRIGLYCERIDE + METHANOL ⇌ FAME (BIODIESEL) + GLYCEROL';
+    let panelVersion=0, panelBack=null, closeFrame=null;
+    function showDialog(title,kicker,content,wide=false){
+      clearView();panelVersion++;const dialog=$('dialog');dialog.classList.toggle('is-wide',wide);
+      dialog.innerHTML=`<div class="dialog-head"><div><span class="eyebrow">${kicker}</span><h2 id="dialog-title" tabindex="-1">${title}</h2></div><button class="icon-btn" type="button" data-action="close" aria-label="Tutup">${icon('close')}</button></div>${content}`;
+      $('modal').hidden=false;$('dialog-title').focus({preventScroll:true});
+    }
+    function closeDialog(restore=false){
+      if(closeFrame)cancelAnimationFrame(closeFrame);
+      clearView();panelVersion++;$('modal').hidden=true;panelName='';panelData=null;panelBack=null;closeFrame=null;
+      if(restore&&focusBack?.isConnected)focusBack.focus({preventScroll:true});focusBack=null;
+    }
+    function openPanel(name,data=null,back=null){
+      if($('modal').hidden)focusBack=document.activeElement;
+      if(screen==='play'){save(true);mode('panel');leavePointer();}
+      panelName=name;panelData=data;panelBack=back;closeFrame=null;renderPanel();
+    }
+    function reopenPanel(){if(panelBack){const back=panelBack;openPanel(back.name,back.data);return true;}return false;}
+    function dismiss(){if(reopenPanel())return;if(screen==='panel')enterPlay();else closeDialog(true);}
+    function on(action,handler){$('dialog').querySelector(`[data-do="${action}"]`)?.addEventListener('click',handler);}
+    function feedback(text,wrong=false){const node=$('feedback');if(!node)return;node.textContent=text;node.classList.toggle('bad',wrong);if(wrong)beep('wrong');}
+    const feedbackNode='<div id="feedback" class="feedback" role="status" aria-live="polite"></div>';
+    function stationLayout(visual,content){return `<div class="station-grid">${visual}<div>${content}${feedbackNode}</div></div>`;}
+    const optsHTML = values => `<div class="choices">${values.map((value,index)=>`<button type="button" class="btn choice" data-choice="${index}"><span class="mono">${String.fromCharCode(65+index)}</span> ${value}</button>`).join('')}</div>`;
+    function optionsClick(handler){for(const button of $('dialog').querySelectorAll('[data-choice]'))button.addEventListener('click',()=>handler(Number(button.dataset.choice),button));}
+    function puzzleOptions(values,correct,wrongText,solved){
+      optionsClick((index,button)=>{if(index===correct){solved();return;}button.classList.add('wrong');feedback(wrongText,true);});
+    }
+    function renderPanel(){
+      if(panelName==='unavailable'){
+        showDialog('Tampilan 3D belum tersedia','Lab terminal',`<p>${safeText(bootIssue||'Sedang memuat Three.js. Tunggu sebentar lalu coba lagi.')}</p><p>Gunakan browser dengan WebGL 2, aktifkan akselerasi grafis, dan periksa koneksi internet untuk CDN Three.js.</p><div class="dialog-actions">${btn('MUAT ULANG','reload','accent', 'history')}${btn('KEMBALI','back')}</div>`);on('reload',()=>location.reload());on('back',dismiss);
+      }else if(panelName==='help'){
+        showDialog('How to Play','Quick controls',`<p>Ikuti panduan kode stasiun di HUD. Dekati stasiun, arahkan crosshair ke peralatannya, lalu tekan <kbd>E</kbd> saat <strong>[E] INTERACT</strong> muncul.</p><div class="brief-strip"><div class="control-list"><span class="control-group"><kbd>WASD</kbd> Jalan</span><span class="control-group"><kbd>MOUSE</kbd> Lihat</span><span class="control-group"><kbd>SHIFT</kbd> Lari</span><span class="control-group"><kbd>SPACE</kbd> Lompat</span><span class="control-group"><kbd>J</kbd> Jurnal</span><span class="control-group"><kbd>ESC</kbd> Jeda</span></div></div>${line('Jika penguncian mouse ditolak, seret layar atau gunakan tombol panah untuk melihat. Di perangkat sentuh, gunakan tombol arah dan ketuk prompt interaksi.')}${line(safety,'warn')}<div class="dialog-actions">${btn('KEMBALI','back','accent')}</div>`);on('back',dismiss);
+      }else if(panelName==='settings'){
+        showDialog('Settings','Simulation preferences',`<label class="slider-label" for="volume">Volume audio <output id="volume-out">${Number(settings.volume)}%</output></label><input id="volume" type="range" min="0" max="100" value="${Number(settings.volume)}"><label class="slider-label" for="sensitivity">Sensitivitas mouse <output id="sensitivity-out">${Number(settings.sensitivity)}%</output></label><input id="sensitivity" type="range" min="5" max="100" value="${Number(settings.sensitivity)}"><label class="slider-label" for="quality">Kualitas grafis</label><select id="quality"><option value="low">Ringan · tanpa bayangan dinamis</option><option value="balanced">Seimbang</option><option value="high">Tinggi · resolusi lebih tinggi</option></select><div class="dialog-actions"><label class="callout"><input id="motion" type="checkbox" ${settings.motion?'checked':''}> Animasi sinematik dan gerakan kamera</label><label class="callout"><input id="sound" type="checkbox" ${settings.sound?'checked':''}> Audio laboratorium</label></div><div class="dialog-actions">${btn('KEMBALI','back','accent')}${btn('RESET PENGATURAN','default')}</div>`);
+        const sync=()=>{writeStore(prefKey,settings);syncSound();};
+        for(const id of ['volume','sensitivity'])$(id).oninput=()=>{settings[id]=Number($(id).value);$(`${id}-out`).textContent=`${settings[id]}%`;sync();};
+        $('quality').value=settings.quality;$('quality').onchange=()=>{settings.quality=$('quality').value;sync();};
+        $('motion').onchange=()=>{settings.motion=$('motion').checked;sync();};$('sound').onchange=()=>{settings.sound=$('sound').checked;sync();};
+        on('default',()=>{settings={...optionsDefault};sync();renderPanel();});on('back',dismiss);
+      }else if(panelName==='credits'){
+        showDialog('Credits','The Reaction Project',`<p><strong>Biodiesel Lab</strong> adalah permainan edukasi tentang energi terbarukan. Geometri, monitor, dan audio dibuat secara prosedural; tampilan 3D menggunakan Three.js. Tidak ada prosedur eksperimen nyata di dalam game.</p><h3>Landasan pembelajaran</h3><p class="hint">Brief merujuk <em>Pembuatan Biodiesel Skala Laboratorium</em> dan <em>Reaksi Transesterifikasi / Memahami Proses Pembuatan Biodiesel</em>. Salinan materi tersebut tidak disertakan. Materi game menggunakan konsep yang dicantumkan pada brief dan rujukan publik berikut.</p>${refs}${line(safety,'warn')}<div class="dialog-actions">${btn('KEMBALI','back','accent')}</div>`);on('back',dismiss);
+      }else if(panelName==='brief'){
+        const index=panelData,mission=missions[index],done=progress.completed.includes(index),active=progress.mission===index;
+        showDialog(mission.title,`Mission ${pad(index+1)} / 07`, `<p>${mission.objective}</p>${line(done?`Badge diperoleh: ${mission.badge}`:active?`Misi aktif · Selesaikan target untuk memperoleh badge ${mission.badge}.`:'Terkunci · Selesaikan misi sebelumnya untuk membuka misi ini.')}<div class="dialog-actions">${btn('KEMBALI','back','accent')}</div>`);on('back',dismiss);
+      }else if(panelName==='empty'){
+        showDialog('Belum ada riset tersimpan','Continue',`<p>Mulai permainan baru untuk membuka laboratorium. Progres disimpan di browser ini jika penyimpanan lokal tersedia.</p><div class="dialog-actions">${btn('NEW GAME','new','accent','play')}${btn('KEMBALI','back')}</div>`);on('new',()=>startGame(true));on('back',dismiss);
+      }else if(panelName==='restart'){
+        showDialog('Mulai riset baru?','Reset checkpoint',`<p>Checkpoint, badge, jurnal, dan hasil ujian saat ini akan dihapus dari browser ini.</p><div class="dialog-actions">${btn('MULAI ULANG','new','accent','history')}${btn('BATAL','back')}</div>`);on('new',()=>startGame(true));on('back',dismiss);
+      }else if(panelName==='pause'){
+        showDialog('Paused','Research terminal',`<p>${storageOK?'Checkpoint tersimpan di browser ini.':'Penyimpanan lokal tidak tersedia. Tab ini masih menyimpan sesi saat ini.'}</p><div class="dialog-actions">${btn('RESUME','resume','accent','play')}${btn('JURNAL','journal','','book')}${btn('SETTINGS','settings','','settings')}${btn('MAIN MENU','menu')}${btn('RESTART','restart','','history')}</div>`);
+        on('resume',()=>enterPlay());on('journal',()=>openPanel('journal',null,{name:'pause'}));on('settings',()=>openPanel('settings',null,{name:'pause'}));on('restart',()=>openPanel('restart',null,{name:'pause'}));on('menu',goMenu);
+      }else if(panelName==='journal'){
+        showDialog('Knowledge Journal','Research archive',`<p>${progress.entries.length} / ${Object.keys(journal).length} temuan · ${progress.points} Research Points</p><div class="bar"><span style="width:${progress.entries.length*10}%"></span></div><div class="journal-list" style="margin-top:12px">${Object.entries(journal).map(([title,text])=>progress.entries.includes(title)?`<details class="journal-entry"><summary>${title}</summary><p>${text}</p></details>`:`<div class="journal-entry journal-locked">${icon('lock')} ${title} · Belum ditemukan</div>`).join('')}</div>${line(progress.completed.length?`Badges: ${progress.completed.map(index=>missions[index].badge).join(' · ')}`:'Badge pertama diperoleh setelah orientasi alat.')}<div class="dialog-actions">${btn('KEMBALI','back','accent')}</div>`);on('back',dismiss);
+      }else if(panelName==='station')renderStation(panelData);
+      else if(panelName==='exam')renderExam();
+      else if(panelName==='results')showResults();
+    }
+    function stationSuccess(id,message,entries=[]){
+      const previous=progress.mission;finishStation(id,entries);
+      const next=missions[progress.mission];
+      const note=previous!==progress.mission?(next?`Badge: ${missions[previous].badge} · Mission ${pad(progress.mission+1)} terbuka.`:'Proyek lengkap. The Biodiesel Master Exam terbuka.'):'Temuan disimpan. Ikuti HUD untuk menemukan target berikutnya.';
+      showDialog(stations[id].name,`Research log / ${stations[id].code}`,`<p>${message}</p>${line(note)}<div class="dialog-actions">${!next?btn('BUKA UJIAN','exam','accent','award'):btn('KEMBALI KE LAB','resume','accent','arrow')}${btn('JURNAL','journal','','book')}</div>`);
+      on('resume',()=>enterPlay());on('exam',()=>openPanel('exam'));on('journal',()=>openPanel('journal',null,{name:'station',data:id}));
+    }
+    function playVisualization(duration,callback,text='Simulasi berlangsung',effect=null){
+      const version=panelVersion,start=performance.now(),time=settings.motion?duration:Math.min(750,duration);
+      if(preview?.holder?.isConnected){preview.timeline={start,duration:time};preview.ratio=0;preview.effect=effect;}
+      let percent=-1;
+      function tick(now){
+        if(version!==panelVersion)return;
+        const progressValue=clamp((now-start)/time,0,1),rounded=Math.round(progressValue*100);if(rounded!==percent){percent=rounded;const label=$('viz-status');if(label)label.textContent=`${text} · ${percent}%`;const bar=$('station-bar');if(bar)bar.style.width=`${percent}%`;}
+        if(progressValue===1){if(preview?.timeline){preview.timeline=null;preview.ratio=1;}callback();}else closeFrame=requestAnimationFrame(tick);
+      }
+      closeFrame=requestAnimationFrame(tick);
+    }
+    const stationBar='<div class="bar" style="margin:8px 0"><span id="station-bar"></span></div>';
+    function renderStation(id){
+      const info=stations[id], active=missions[progress.mission], kicker=`${info.code} / ${active?`Mission ${pad(progress.mission+1)}`:'Research archive'}`;
+      if(!active&&id==='final'){
+        showDialog(info.name,kicker,stationLayout(viewMarkup('Final sample / BD–09'),`<h3>Laporan penelitian</h3>${reportText()}<div class="dialog-actions">${progress.exam.records.length===exam.length?btn('LIHAT HASIL','results','accent','award'):btn(progress.exam.records.length?'LANJUTKAN UJIAN':'BUKA UJIAN','exam','accent','award')}${btn('KEMBALI','resume')}</div>`),true);openView('final');on('exam',()=>openPanel('exam'));on('results',()=>openPanel('results'));on('resume',dismiss);return;
+      }
+      if(!active?.stations.includes(id)||task(`done-${id}`)){
+        const established=Object.values(progress.tasks).some(record=>record[`done-${id}`]);
+        showDialog(established?info.name:`Stasiun ${info.code}`,kicker,`<p>${established?info.note:'Stasiun ini tersedia untuk riset lain. Ikuti kode target pada HUD untuk melanjutkan misi aktif.'}</p><div class="dialog-actions">${btn('KEMBALI KE LAB','resume','accent')}</div>`);on('resume',dismiss);return;
+      }
+      if(progress.mission===0){survey(id,info,kicker);return;}
+      if(progress.mission===1){chemistry(id,info,kicker);return;}
+      if(progress.mission===2){twoStage(id,info,kicker);return;}
+      if(progress.mission===3){separate(id,info,kicker);return;}
+      if(progress.mission===4){washing(id,info,kicker);return;}
+      if(progress.mission===5){drying(id,info,kicker);return;}
+      if(progress.mission===6){finalChallenge(id,info,kicker);}
+    }
+    function survey(id,info,kicker){
+      const count=missions[0].stations.filter(item=>task(`done-${item}`)).length, values=['Kondensor','Neraca digital','Reaktor','Corong pisah'];
+      showDialog('Identifikasi peralatan',kicker,stationLayout(viewMarkup(`Equipment scan / ${info.code}`),`<div class="eyebrow">${count} / 4 alat dikenali</div><div class="bar" style="margin-bottom:12px"><span style="width:${count*25}%"></span></div><p>${info.clue}</p>${optsHTML(values)}`),true);
+      openView(id);puzzleOptions(values,values.indexOf(info.name),'Belum tepat. Putar model dan perhatikan bentuk serta fungsi yang dijelaskan.',()=>stationSuccess(id,info.note,id==='reactor'?['Biodiesel']:[]));
+    }
+    const moleculeCards={
+      ffa:['Asam lemak bebas','Asam lemak bebas dapat bereaksi dengan katalis basa dan mendorong pembentukan sabun.'],
+      ester:['Ester','Esterifikasi mengubah asam lemak bebas menjadi ester, mengurangi peluang terbentuknya sabun berlebih.'],
+      triglyceride:['Trigliserida','Trigliserida dari minyak memiliki tiga rantai asam lemak pada kerangka gliserol.'],
+      methanol:['Metanol','Metanol menyumbang gugus metil untuk FAME. Zat ini toksik dan mudah terbakar.'],
+      fame:['FAME','Fatty acid methyl esters adalah produk metil ester yang disebut biodiesel pada model.'],
+      glycerol:['Gliserol','Gliserol adalah produk samping dari perubahan trigliserida menjadi FAME.'],
+      koh:['KOH','Kalium hidroksida berperan sebagai katalis basa. Zat ini korosif dan dapat mencederai kulit dan mata.']
+    };
+    function chemistry(id,info,kicker){
+      const choices=id==='ester'?['ffa','ester']:['triglyceride','methanol','fame','glycerol','koh'];
+      const seen=new Set(task(`${id}-seen`)||[]), first=choices[0];
+      showDialog(info.name,kicker,stationLayout(viewMarkup('Model skematis / bukan struktur presisi'),`<p>${id==='ester'?'Bandingkan kedua model untuk melihat mengapa esterifikasi membantu saat minyak mengandung asam lemak bebas.':`<strong>${reactants}</strong>`}</p><div class="eyebrow" id="chem-count"></div><div class="bar" style="margin-top:5px"><span id="chem-bar"></span></div><div class="option-grid">${choices.map(kind=>`<button class="btn" type="button" data-molecule="${kind}">${moleculeCards[kind][0]}</button>`).join('')}</div><p class="hint" id="molecule-info"></p>${line('Model hanya menunjukkan konsep; bentuk, warna, dan ikatan disederhanakan.')}<div id="chem-question" hidden><h3>${id==='ester'?'Mengapa esterifikasi membantu?':'Manakah peran KOH?'}</h3>${optsHTML(id==='ester'?['Menurunkan asam lemak bebas','Menambah kandungan air','Menghapus produk FAME']:['Sumber gugus metil','Katalis basa','Fase cair pencuci'])}</div>`),true);
+      function inspect(kind){
+        seen.add(kind);task(`${id}-seen`,[...seen]);
+        if(kind==='methanol')unlock(['Methanol']);if(kind==='koh')unlock(['KOH']);if(kind==='ester')unlock(['Esterification']);if(kind==='fame')unlock(['Transesterification']);save();updateHUD();
+        $('molecule-info').textContent=moleculeCards[kind][1];$('viz-status').textContent=`${moleculeCards[kind][0]} / model skematis`;
+        $('chem-count').textContent=`${seen.size} / ${choices.length} model diperiksa`;$('chem-bar').style.width=`${seen.size/choices.length*100}%`;$('chem-question').hidden=seen.size!==choices.length;
+        for(const button of $('dialog').querySelectorAll('[data-molecule]')){const selected=button.dataset.molecule===kind;button.classList.toggle('accent',selected);button.setAttribute('aria-pressed',String(selected));}
+        openView('molecule',kind);
+      }
+      for(const button of $('dialog').querySelectorAll('[data-molecule]'))button.addEventListener('click',()=>inspect(button.dataset.molecule));
+      inspect(first);puzzleOptions([],id==='ester'?0:1,'Periksa kembali kartu molekul dan perannya.',()=>stationSuccess(id,id==='ester'?journal.Esterification:`${reactants}. ${safety}`,id==='ester'?['Esterification']:['Transesterification','Methanol','KOH']));
+    }
+    function twoStage(id,info,kicker){
+      const phase=task('reaction-phase')||0;
+      const card=phase===0?`<h3>Alokasikan dua tahap</h3><p>Ubah pembagian hingga tahap 1 memiliki 80% dan tahap 2 memiliki 20%. Persentase hanya alokasi simbolis, bukan dosis atau konversi.</p><label class="slider-label" for="rx-slider">Alokasi model <output id="rx-output">50% / 50%</output></label><input type="range" id="rx-slider" min="0" max="100" step="5" value="50"><p class="hint">Geser slider atau gunakan tombol panah.</p>${btn('JALANKAN TAHAP 1','stage','accent','play')}`:phase===1?`<h3>Tahap 1 selesai</h3><p>Amati corong virtual. Pisahkan fase kaya gliserol yang lebih rapat sebelum membuka tahap 2.</p>${btn('PISAHKAN GLISEROL','stage','accent','arrow')}`:phase===2?`<h3>Tahap 2 terbuka · 20%</h3><p>Transesterifikasi bersifat reversibel. Mengeluarkan gliserol membantu mendorong pembentukan produk. Tahap 2 melanjutkan reaksi yang tersisa.</p>${btn('JALANKAN TAHAP 2','stage','accent','play')}`:`<h3>Interpretasi hasil</h3><p>Apa maksud pembagian 80/20 pada simulasi?</p>${optsHTML(['Resep supaya reaksi aman','Pembagian alokasi antara dua tahap','Kadar gliserol di produk akhir'])}`;
+      showDialog('The Two-Stage Reaction',kicker,stationLayout(viewMarkup(phase===1?'Pemisahan antar-tahap':'Reactor bay / RX–01'),`<div class="eyebrow">STAGE 1 = 80% · STAGE 2 = 20%</div>${stationBar}${card}`),true);openView(phase===1?'separator':'reactor');if(phase===1&&preview?.holder?.isConnected)preview.ratio=1;
+      if(phase===3){puzzleOptions([],1,'80/20 menyatakan pembagian simbolis, bukan komposisi atau resep.',()=>stationSuccess(id,journal['Two-stage process'],['Two-stage process']));return;}
+      if(phase===0)$('rx-slider').oninput=()=>{const value=Number($('rx-slider').value);$('rx-output').textContent=`${value}% / ${100-value}%`;};
+      on('stage',event=>{
+        if(phase===0&&Number($('rx-slider').value)!==80){feedback('Atur tahap pertama menjadi 80%; sisanya dialokasikan ke tahap kedua.',true);return;}
+        event.currentTarget.disabled=true;if(phase===0)$('rx-slider').disabled=true;
+        playVisualization(phase===1?2450:2900,()=>{task('reaction-phase',phase+1);renderStation(id);},phase===1?'Fase gliserol dialirkan':`Tahap ${phase===0?1:2}`,phase===1?'drain':null);
+      });
+    }
+    function separate(id,info,kicker){
+      const phase=task('separation-phase')||0;
+      showDialog('Glycerol Separation',kicker,stationLayout(viewMarkup('Separatory funnel / SP–03',phase?'Pilih lapisan pada model atau gunakan tombol':'Tarik untuk memutar'),`<div class="eyebrow">Identifikasi fase · ${Math.min(phase,2)} / 2</div>${stationBar}${phase===0?`<p>Amati cairan yang mula-mula bergerak, lalu membentuk dua fase. Lapisan yang lebih rapat mengendap di bawah.</p>${btn('AMATI PENGENDAPAN','settle','accent','play')}`:`<p>${phase===1?'Pilih lapisan biodiesel.':'Betul, biodiesel berada di lapisan atas. Sekarang pilih fase kaya gliserol.'}</p><div class="choices">${btn('LAPISAN ATAS','upper','choice')}${btn('LAPISAN BAWAH','lower','choice')}</div>`}`),true);
+      function choose(layer){
+        if(phase===0)return;
+        if(phase===1&&layer==='upper'){task('separation-phase',2);renderStation(id);return;}
+        if(phase===2&&layer==='lower'){stationSuccess(id,'UPPER LAYER: BIODIESEL · LOWER LAYER: GLYCEROL. Fase kaya gliserol berada di bawah karena lebih rapat.',['Glycerol']);return;}
+        feedback('Amati posisi lapisan. Fase yang lebih rapat berada di bagian bawah corong.',true);
+      }
+      openView('separator',null,choose);if(phase&&preview?.holder?.isConnected){preview.ratio=1;$('station-bar').style.width=phase===2?'74%':'45%';}
+      on('settle',event=>{event.currentTarget.disabled=true;playVisualization(2050,()=>{task('separation-phase',1);renderStation(id);},'Pengendapan fase');});on('upper',()=>choose('upper'));on('lower',()=>choose('lower'));
+    }
+    function washing(id,info,kicker){
+      const phase=task('wash-phase')||0;
+      const colors=['#cda351','#7fab68','#718ba6'], levels=[5,7,9];
+      showDialog('The Washing Station',kicker,stationLayout(viewMarkup('Biodiesel / air pencuci'),`<p>Fase biodiesel berwarna keemasan di atas fase air. Model menunjukkan air pencuci membawa pengotor yang larut dalam air.</p>${stationBar}${phase?`<h3>Pilih indikator netral</h3><p>Pembacaan merujuk fase air pencuci, bukan biodiesel.</p>${optsHTML(levels.map((level,index)=>`<span class="ph-swatch" style="background:${colors[index]}"></span> pH ${level}`))}`:btn('AMATI FASE PENCUCIAN','wash','accent','play')}`),true);
+      openView('wash');if(phase&&preview?.holder?.isConnected){preview.ratio=1;$('station-bar').style.width='100%';}
+      on('wash',event=>{event.currentTarget.disabled=true;playVisualization(2300,()=>{task('wash-phase',1);renderStation(id);},'Fase air dan biodiesel');});
+      if(phase)puzzleOptions([],1,'Nilai di bawah 7 bersifat asam dan nilai di atas 7 bersifat basa pada indikator simulasi.',()=>stationSuccess(id,journal.Washing,['Washing']));
+    }
+    function drying(id,info,kicker){
+      const phase=task('dry-phase')||0;
+      showDialog('Vacuum Drying',kicker,stationLayout(viewMarkup('Transparent chamber / VD–08'),`<p>Partikel biru menandakan sisa air. Aktifkan model tekanan rendah untuk melihat penguapan, tanpa suhu atau setelan alat nyata.</p>${stationBar}${phase?`<h3>Interpretasikan sampel</h3>${optsHTML(['Kejernihan sampel membuktikan seluruh air hilang.','Berkurangnya sisa air dapat membantu sampel tampak lebih jernih.','Tekanan rendah menambah air ke sampel.'])}`:btn('AKTIFKAN MODEL VAKUM','dry','accent','play')}`),true);
+      openView('dry');if(phase&&preview?.holder?.isConnected){preview.ratio=1;$('station-bar').style.width='100%';}
+      on('dry',event=>{event.currentTarget.disabled=true;playVisualization(2700,()=>{task('dry-phase',1);renderStation(id);},'Sisa air berkurang');});
+      if(phase)puzzleOptions([],1,'Pengeringan membantu mengurangi air. Kejernihan saja tidak mengukur kadar air.',()=>stationSuccess(id,journal['Vacuum drying'],['Vacuum drying']));
+    }
+    function reportText(){return `<p>Sampel BD–09 berwarna kuning keemasan. Jurnal mencatat perubahan trigliserida menjadi FAME, pemisahan fase kaya gliserol, netralitas air pencuci, dan pengurangan sisa air.</p>${line('Kesimpulan: alur virtual menghasilkan sampel biodiesel. Warna dan kejernihan bukan bukti mutu atau kemurnian.')}`;}
+    function ordering(scope){
+      let picked=[];const shuffled=['wash','report','split','prep','dry','react'];
+      function draw(){
+        const target=$(scope);if(!target)return;
+        const items=[...picked,...shuffled.filter(item=>!picked.includes(item))];
+        target.innerHTML=`<div class="sequence">${items.map(item=>{const index=picked.indexOf(item);return `<button type="button" class="btn choice${index>=0?' selected':''}" data-order="${item}" aria-pressed="${index>=0}"><span class="seq-num">${index>=0?index+1:'·'}</span> ${processItems[item]}</button>`;}).join('')}</div><div class="sequence-actions">${btn('RESET URUTAN','reset-order')}</div>`;
+        for(const button of target.querySelectorAll('[data-order]'))button.onclick=()=>{const item=button.dataset.order;const index=picked.indexOf(item);if(index>=0)picked.splice(index,1);else picked.push(item);draw();target.querySelector(`[data-order="${item}"]`)?.focus({preventScroll:true});};
+        target.querySelector('[data-do="reset-order"]').onclick=()=>{picked=[];draw();target.querySelector('[data-order]')?.focus({preventScroll:true});};
+      }
+      draw();return ()=>[...picked];
+    }
+    function finalChallenge(id,info,kicker){
+      showDialog('The Final Biodiesel',kicker,stationLayout(viewMarkup('Golden sample / BD–09', 'Putar sampel untuk mengamati'),`${reportText()}<h3>Susun urutan proses</h3><p class="hint">Klik langkah satu per satu; klik ulang langkah terpilih untuk membatalkannya.</p><div id="report-order"></div>${btn('VALIDASI LAPORAN','report','accent','check')}`),true);openView('final');
+      if(preview?.holder?.isConnected)preview.spin=-.32;
+      const answer=ordering('report-order');on('report',()=>{const value=answer();if(value.length!==processOrder.length){feedback('Pilih keenam langkah sebelum memvalidasi laporan.',true);return;}if(value.join()!==processOrder.join()){feedback('Urutan belum tepat. Mulai dari tinjauan minyak; sebelum pengeringan, amati pemisahan dan pencucian.',true);return;}stationSuccess(id,'Laporan disetujui. Sampel dan jurnal siap untuk ujian akhir.');});
+    }
+    function examLabel(question){return {object:'Identifikasi objek',match:'Pencocokan',order:'Urutan proses'}[question.type]||'Pemahaman konsep';}
+    function passedCount(){return progress.exam.records.filter(record=>record.correct).length;}
+    function renderExam(){
+      if(progress.mission<7){openPanel('brief',progress.mission);return;}
+      if(progress.exam.records.length>=exam.length){openPanel('results');return;}
+      const index=progress.exam.records.length,question=exam[index],tag=`Question ${pad(index+1)} / ${pad(exam.length)} · ${examLabel(question)}`;
+      const matchers=question.type==='match'?`<div class="match-list">${question.labels.map((label,row)=>`<label class="match-row" for="match-${row}"><strong>${label}</strong><select id="match-${row}"><option value="">Pilih peran…</option>${question.options.map((value,option)=>`<option value="${option}">${value}</option>`).join('')}</select></label>`).join('')}</div>`:'';
+      const questionCard=`<div class="eyebrow exam-count">${tag}</div><div class="bar" style="margin-bottom:13px"><span style="width:${index/exam.length*100}%"></span></div><h3>${question.prompt}</h3>`;
+      const answerCard=question.type==='match'?matchers:question.type==='order'?'<p class="hint">Klik langkah dalam urutan yang benar.</p><div id="exam-order"></div>':optsHTML(question.options);
+      const buttons=`<div class="dialog-actions">${btn('KIRIM JAWABAN','submit','accent','arrow')}${btn('KELUAR UJIAN','exit')}</div><div id="exam-response" aria-live="polite"></div>`;
+      showDialog('The Biodiesel Master Exam','Final examination',question.type==='object'?stationLayout(viewMarkup('Modul identifikasi'),questionCard+answerCard+buttons):questionCard+answerCard+buttons+feedbackNode,question.type==='object');
+      if(question.type==='object')openView('condenser');
+      const sequence=question.type==='order'?ordering('exam-order'):null;let choice=null, submitted=false;
+      optionsClick((selected,button)=>{if(submitted)return;choice=selected;for(const item of $('dialog').querySelectorAll('[data-choice]')){item.classList.toggle('selected',item===button);item.setAttribute('aria-pressed',String(item===button));}feedback('');});
+      on('exit',()=>openPanel('station','final'));
+      on('submit',event=>{
+        if(submitted)return;
+        let response=choice;
+        if(question.type==='order'){response=sequence();if(response.length!==question.answer.length){feedback('Pilih semua langkah sebelum mengirim jawaban.',true);return;}}
+        if(question.type==='match'){
+          response=question.labels.map((_,row)=>$(`match-${row}`).value);
+          if(response.some(item=>item==='')||new Set(response).size!==question.labels.length){feedback('Gunakan setiap peran sekali dan isi semua pilihan.',true);return;}response=response.map(Number);
+        }
+        if(response===null){feedback('Pilih jawaban sebelum mengirim.',true);return;}
+        const correct=Array.isArray(response)?response.join()===question.answer.join():response===question.answer;
+        submitted=true;progress.exam.records.push({correct});
+        if(progress.exam.records.length===exam.length&&!progress.examAward){progress.points+=100;progress.examAward=true;}
+        save(true);updateHUD();event.currentTarget.disabled=true;
+        $('dialog').querySelectorAll('[data-choice],[data-order],[data-do="reset-order"],select').forEach(control=>{control.disabled=true;});feedback('');
+        const node=$('exam-response');node.innerHTML=`<div class="exam-feedback"><strong>${correct?'Tepat.':'Belum tepat.'}</strong><p>${question.why}</p></div><div class="dialog-actions">${btn(index+1===exam.length?'LIHAT HASIL':'PERTANYAAN BERIKUTNYA','next','accent','arrow')}</div>`;
+        beep(correct?'success':'wrong');on('next',()=>index+1===exam.length?openPanel('results'):renderExam());node.querySelector('button').focus({preventScroll:true});node.scrollIntoView({block:'nearest',behavior:'auto'});
+      });
+    }
+    function showResults(){
+      if(progress.exam.records.length<exam.length){openPanel('exam');return;}
+      const correct=passedCount(),score=Math.round(correct/exam.length*100);
+      showDialog('Research Complete','The Biodiesel Master Exam',`<div class="cert" id="certificate">${icon('award')}<div class="eyebrow">BIODIESEL LAB / THE REACTION PROJECT</div><h3>Sertifikat Penyelesaian</h3><p><strong>Biodiesel Researcher</strong></p><p>Telah menyelesaikan tujuh misi dan ujian akhir simulasi laboratorium.</p><p><strong>${score}% · ${correct} / ${exam.length} benar · ${progress.points} RP</strong></p><div class="eyebrow">Simulasi pendidikan · Bukan sertifikasi laboratorium</div></div><details class="journal-entry" style="margin-top:10px"><summary>Tinjau penjelasan semua jawaban</summary><ol>${exam.map((question,index)=>`<li><p><strong>${progress.exam.records[index].correct?'Benar':'Salah'} · ${examLabel(question)}</strong> — ${question.why}</p></li>`).join('')}</ol></details><div class="dialog-actions">${btn('CETAK SERTIFIKAT','print','accent','award')}${btn('ULANGI UJIAN','retake','','history')}${btn('MAIN MENU','menu')}</div>`);
+      on('print',()=>{document.body.classList.add('is-printing');window.print();document.body.classList.remove('is-printing');});
+      on('retake',()=>{
+        showDialog('Ulangi ujian akhir?','The Biodiesel Master Exam',`<p>Jawaban dan nilai percobaan saat ini akan diganti. Progres misi, jurnal, badge, dan poin yang sudah diperoleh tetap tersimpan.</p><div class="dialog-actions">${btn('ULANGI UJIAN','yes','accent','history')}${btn('BATAL','no')}</div>`);
+        on('yes',()=>{progress.exam={records:[]};save(true);updateHUD();openPanel('exam');});on('no',()=>openPanel('results'));
+      });on('menu',goMenu);
+    }
+    function interact(){if(screen==='play'&&nearby){beep();openPanel('station',nearby);}}
+    function syncSound(){const button=$('sound-toggle');button.innerHTML=icon(settings.sound?'sound':'mute');button.setAttribute('aria-pressed',String(settings.sound));button.setAttribute('aria-label',settings.sound?'Matikan audio':'Aktifkan audio');if(settings.sound)soundInit();audioLevel();}
+    document.addEventListener('click',event=>{
+      const hit=event.target.closest?.('[data-action]');if(!hit)return;
+      const action=hit.dataset.action;if(action!=='interact'&&action!=='fullscreen')beep();
+      if(action==='new'){if(!ready)openPanel('unavailable');else if(saved)openPanel('restart');else startGame(true);}
+      if(action==='continue'){if(!ready)openPanel('unavailable');else if(saved)startGame(false);else openPanel('empty');}
+      if(action==='skip'&&screen==='intro')enterPlay();
+      if(action==='close')dismiss();
+      if(action==='brief')openPanel('brief',Number(hit.dataset.index));
+      if(['help','settings','credits','journal','pause'].includes(action))openPanel(action);
+      if(action==='interact')interact();
+      if(action==='fullscreen'){
+        try{const next=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();if(next?.catch)next.catch(()=>status('Mode layar penuh tidak didukung oleh browser atau jendela pratinjau.'));else if(!next)status('Mode layar penuh tidak tersedia.');}catch{status('Mode layar penuh tidak tersedia.');}
+      }
+    });
+    $('sound-toggle').onclick=()=>{settings.sound=!settings.sound;writeStore(prefKey,settings);syncSound();if(settings.sound)beep();};
+    document.addEventListener('keydown',event=>{
+      const code=event.code;
+      if(code==='Escape'){
+        if(!$('modal').hidden){event.preventDefault();dismiss();}
+        else if(screen==='play'){event.preventDefault();openPanel('pause');}
+        else if(screen==='intro'){event.preventDefault();enterPlay(false);}
+        return;
+      }
+      if(code==='Tab'&&!$('modal').hidden){
+        const elements=[...$('dialog').querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),summary,canvas[tabindex]')].filter(element=>element.offsetParent!==null);
+        if(elements.length){const first=elements[0],last=elements[elements.length-1];if(event.shiftKey&&(document.activeElement===first||!elements.includes(document.activeElement))){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}
+        return;
+      }
+      if(code==='KeyJ'&&!event.repeat&&!['INPUT','SELECT','TEXTAREA'].includes(event.target.tagName)){
+        if(screen!=='intro'){event.preventDefault();if(panelName==='journal')dismiss();else openPanel('journal',null,panelName?{name:panelName,data:panelData}:null);}return;
+      }
+      if(screen!=='play'||event.ctrlKey||event.metaKey||event.altKey)return;
+      if(code==='KeyE'&&!event.repeat){event.preventDefault();interact();return;}
+      if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','Space','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(code)){
+        if(code==='Space'&&event.target.closest?.('button'))return;event.preventDefault();if(code!=='Space'||!event.repeat)keys.add(code);
+      }
+    });
+    document.addEventListener('keyup',event=>keys.delete(event.code));
+    window.addEventListener('blur',()=>keys.clear());
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='play')openPanel('pause');});
+    updateHUD();$('sound-toggle').setAttribute('aria-pressed',String(settings.sound));$('sound-toggle').innerHTML=icon(settings.sound?'sound':'mute');$('sound-toggle').setAttribute('aria-label',settings.sound?'Matikan audio':'Aktifkan audio');
+    requestAnimationFrame(frame);
+    const loadTimer=setTimeout(()=>{if(!ready&&!bootIssue){bootIssue='CDN Three.js belum merespons. Periksa koneksi atau muat ulang.';showBootError();}},10000);
+    import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js').then(library=>{
+      clearTimeout(loadTimer);T=library;
+      try{buildStage();ready=true;bootIssue='';$('load-note').hidden=true;}
+      catch{bootIssue='WebGL 2 tidak tersedia atau gagal diinisialisasi. Gunakan browser dengan akselerasi grafis aktif.';showBootError();}
+    }).catch(()=>{clearTimeout(loadTimer);bootIssue='Three.js gagal dimuat. Periksa koneksi internet atau akses CDN, lalu muat ulang.';showBootError();});
+  </script>
+</body>
+</html>
+<script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b190ee652d4d4b5eae1d6c4" data-netlify-site-id="0e26a6a6-6aaa-4208-b488-b9377687398f" data-agent-runner-id="6b190b6bb169ce42d3b3bdf4"></script>
+<script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="0e26a6a6-6aaa-4208-b488-b9377687398f" data-app-host="app.netlify.com"></script>
